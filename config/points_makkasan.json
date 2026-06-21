@@ -1,0 +1,26 @@
+{
+  "case_study": "Asok-Din Daeng / Makkasan railway crossing area",
+  "sampling_points": [
+    {
+      "id": "makkasan_crossing_reference",
+      "name": "Asok-Din Daeng / Makkasan railway crossing reference point",
+      "lon": 100.56376308626463,
+      "lat": 13.75029526515075,
+      "purpose": "case_reference"
+    },
+    {
+      "id": "asok_din_daeng_west_approach",
+      "name": "Asok-Din Daeng west approach before railway crossing",
+      "lon": 100.5633,
+      "lat": 13.7502,
+      "purpose": "traffic_speed_sampling"
+    },
+    {
+      "id": "asok_din_daeng_east_approach",
+      "name": "Asok-Din Daeng east approach after railway crossing",
+      "lon": 100.5641,
+      "lat": 13.75035,
+      "purpose": "traffic_speed_sampling"
+    }
+  ]
+}

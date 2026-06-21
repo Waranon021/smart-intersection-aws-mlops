@@ -1,0 +1,4 @@
+﻿point_id,road_english,sample_count,avg_current_speed_kmh,avg_predicted_speed_next_10min,avg_predicted_congestion_index,prediction_upgrade_count,max_prediction_priority,proactive_crossing_warning_count,proactive_queue_watch_count,proactive_monitoring_count,critical_current_count,point_display
+makkasan_crossing_reference,Asok-Din Daeng Road,1008,22.41,22.56,0.55,288,5,11,277,0,172,Makkasan Crossing Reference
+asok_din_daeng_west_approach,Kamphaeng Phet 7 Road,1008,15.58,15.6,0.69,931,4,0,931,0,0,Asok-Din Daeng West Approach
+asok_din_daeng_east_approach,Connector Road,1008,22.6,22.76,0.55,38,4,0,38,0,0,Asok-Din Daeng East Approach

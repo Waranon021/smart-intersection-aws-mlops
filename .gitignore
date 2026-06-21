@@ -1,0 +1,54 @@
+# Environment and secrets
+.env
+.env.local
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# AWS / credentials
+.aws/
+*.pem
+*.key
+
+# Raw and intermediate data
+data/raw/
+data/processed/
+
+# Athena outputs
+athena-results/
+
+# Model binaries
+models/*.pkl
+models/*.joblib
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Temporary files
+*.tmp
+*.bak

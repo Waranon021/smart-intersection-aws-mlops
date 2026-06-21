@@ -1,0 +1,4 @@
+﻿point_id,point_name,purpose,road,sample_count,avg_analysis_speed_kmh,avg_fuzzy_risk_score,avg_queue_spillback_risk_score,max_control_priority,critical_crossing_protection_count,queue_spillback_watch_count,rush_hour_adaptive_control_count,elevated_monitoring_count,normal_monitoring_count,dominant_operational_state
+asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,1008,22.6,28.11,5.51,2,0,0,0,14,994,normal_monitoring
+asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,1008,15.58,44.41,39.82,4,0,169,0,565,274,elevated_monitoring
+makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,1008,22.41,46.85,30.34,5,172,65,0,348,423,normal_monitoring

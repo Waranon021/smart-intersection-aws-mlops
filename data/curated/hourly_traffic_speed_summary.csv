@@ -1,0 +1,505 @@
+﻿date,hour,point_id,point_name,purpose,road,sample_count,avg_speed_kmh,min_speed_kmh,max_speed_kmh,median_speed_kmh,real_time_count,predicted_count,error_count
+2026-06-06,0,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,0,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-06,0,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,23.4,18.0,36.0,21.6,5,1,0
+2026-06-06,1,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,1,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,21.6,18.0,39.6,18.0,1,5,0
+2026-06-06,1,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,26.4,14.4,43.2,23.4,5,1,0
+2026-06-06,2,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,2,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-06,2,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,30.0,14.4,46.8,28.8,5,1,0
+2026-06-06,3,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,3,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-06,3,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,33.0,14.4,46.8,34.2,5,1,0
+2026-06-06,4,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,22.2,21.6,25.2,21.6,1,5,0
+2026-06-06,4,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,1,5,0
+2026-06-06,4,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,28.2,18.0,46.8,27.0,5,1,0
+2026-06-06,5,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,5,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-06,5,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,30.0,18.0,50.4,28.8,5,1,0
+2026-06-06,6,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,25.2,21.6,43.2,21.6,1,5,0
+2026-06-06,6,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,19.8,14.4,46.8,14.4,1,5,0
+2026-06-06,6,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,29.4,25.2,43.2,27.0,6,0,0
+2026-06-06,7,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,7,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-06,7,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,27.0,7.2,43.2,30.6,6,0,0
+2026-06-06,8,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,8,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-06,8,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,18.6,7.2,25.2,21.6,5,1,0
+2026-06-06,9,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,9,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,21.6,14.4,36.0,14.4,2,4,0
+2026-06-06,9,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,30.6,14.4,54.0,32.4,3,3,0
+2026-06-06,10,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,10,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,19.2,10.8,46.8,14.4,2,4,0
+2026-06-06,10,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,15.6,3.6,25.2,18.0,4,2,0
+2026-06-06,11,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,22.2,21.6,25.2,21.6,1,5,0
+2026-06-06,11,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-06,11,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,18.6,10.8,21.6,21.6,4,2,0
+2026-06-06,12,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,15.6,3.6,21.6,21.6,2,4,0
+2026-06-06,12,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,11.4,10.8,14.4,10.8,1,5,0
+2026-06-06,12,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,13.8,3.6,36.0,10.8,5,1,0
+2026-06-06,13,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,13,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,20.4,14.4,32.4,14.4,2,4,0
+2026-06-06,13,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,11.4,7.2,18.0,10.8,4,2,0
+2026-06-06,14,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,14,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-06,14,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,17.4,7.2,36.0,14.4,3,3,0
+2026-06-06,15,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,15,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-06,15,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,14.4,3.6,25.2,14.4,5,1,0
+2026-06-06,16,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,16,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-06,16,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,20.4,18.0,32.4,18.0,1,5,0
+2026-06-06,17,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,17,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,16.2,14.4,25.2,14.4,1,5,0
+2026-06-06,17,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,22.2,3.6,86.4,10.8,5,1,0
+2026-06-06,18,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,18,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,21.0,10.8,46.8,10.8,1,5,0
+2026-06-06,18,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,11.4,3.6,18.0,12.6,3,3,0
+2026-06-06,19,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,19,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,30.0,10.8,118.8,12.6,3,3,0
+2026-06-06,19,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,34.2,3.6,118.8,21.6,6,0,0
+2026-06-06,20,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,18.6,3.6,21.6,21.6,1,5,0
+2026-06-06,20,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-06,20,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,20.4,10.8,28.8,23.4,5,1,0
+2026-06-06,21,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,21,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,13.8,10.8,14.4,14.4,2,4,0
+2026-06-06,21,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,24.6,7.2,36.0,23.4,5,1,0
+2026-06-06,22,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,18.6,3.6,21.6,21.6,1,5,0
+2026-06-06,22,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-06,22,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,34.8,21.6,54.0,32.4,4,2,0
+2026-06-06,23,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-06,23,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-06,23,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,19.8,3.6,39.6,19.8,5,1,0
+2026-06-07,0,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,0,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-07,0,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,28.2,10.8,39.6,32.4,4,2,0
+2026-06-07,1,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,1,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-07,1,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,33.0,21.6,43.2,34.2,5,1,0
+2026-06-07,2,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,29.4,21.6,68.4,21.6,1,5,0
+2026-06-07,2,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-07,2,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,35.4,25.2,43.2,37.8,6,0,0
+2026-06-07,3,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,3,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-07,3,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,41.4,25.2,72.0,39.6,5,1,0
+2026-06-07,4,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,4,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-07,4,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,39.6,21.6,54.0,43.2,4,2,0
+2026-06-07,5,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,5,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-07,5,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,28.8,18.0,54.0,25.2,5,1,0
+2026-06-07,6,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,6,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,20.4,3.6,36.0,18.0,3,3,0
+2026-06-07,6,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,27.6,21.6,39.6,27.0,6,0,0
+2026-06-07,7,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,7,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,17.4,10.8,39.6,14.4,3,3,0
+2026-06-07,7,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,26.4,14.4,36.0,28.8,6,0,0
+2026-06-07,8,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,8,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-07,8,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,26.4,18.0,32.4,27.0,5,1,0
+2026-06-07,9,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,20.4,18.0,21.6,21.6,2,4,0
+2026-06-07,9,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-07,9,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,20.4,7.2,32.4,21.6,6,0,0
+2026-06-07,10,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,10,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-07,10,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,21.6,7.2,36.0,21.6,5,1,0
+2026-06-07,11,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,11,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-07,11,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,19.2,10.8,32.4,18.0,6,0,0
+2026-06-07,12,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,12,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,15.6,14.4,21.6,14.4,1,5,0
+2026-06-07,12,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,23.4,10.8,28.8,25.2,3,3,0
+2026-06-07,13,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,24.0,7.2,50.4,21.6,2,4,0
+2026-06-07,13,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-07,13,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,29.4,14.4,54.0,23.4,5,1,0
+2026-06-07,14,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,14,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,16.8,14.4,28.8,14.4,1,5,0
+2026-06-07,14,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,18.0,14.4,25.2,18.0,5,1,0
+2026-06-07,15,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,18.6,3.6,21.6,21.6,1,5,0
+2026-06-07,15,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,13.8,10.8,14.4,14.4,1,5,0
+2026-06-07,15,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,16.2,7.2,25.2,18.0,5,1,0
+2026-06-07,16,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,79.2,79.2,79.2,79.2,0,6,0
+2026-06-07,16,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-07,16,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,12.6,3.6,28.8,5.4,4,2,0
+2026-06-07,17,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,17,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,16.8,10.8,28.8,10.8,2,4,0
+2026-06-07,17,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,15.6,3.6,39.6,10.8,5,1,0
+2026-06-07,18,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,18,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.6,14.4,28.8,14.4,2,4,0
+2026-06-07,18,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,17.4,3.6,61.2,10.8,4,2,0
+2026-06-07,19,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,19,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-07,19,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,14.4,3.6,21.6,14.4,6,0,0
+2026-06-07,20,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,20,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-07,20,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,23.4,14.4,39.6,21.6,6,0,0
+2026-06-07,21,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,21,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-07,21,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,10.8,3.6,28.8,7.2,6,0,0
+2026-06-07,22,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,22,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-07,22,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,6.6,3.6,18.0,3.6,5,1,0
+2026-06-07,23,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-07,23,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-07,23,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,22.2,10.8,28.8,25.2,6,0,0
+2026-06-08,0,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,0,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-08,0,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,20.4,10.8,25.2,21.6,6,0,0
+2026-06-08,1,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,1,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,21.0,14.4,36.0,14.4,2,4,0
+2026-06-08,1,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,33.6,28.8,43.2,32.4,3,3,0
+2026-06-08,2,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,2,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-08,2,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,32.4,14.4,43.2,36.0,5,1,0
+2026-06-08,3,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,3,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-08,3,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,41.4,32.4,46.8,43.2,3,3,0
+2026-06-08,4,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,4,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-08,4,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,41.4,25.2,50.4,43.2,3,3,0
+2026-06-08,5,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,5,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-08,5,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,25.8,14.4,43.2,25.2,6,0,0
+2026-06-08,6,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,6,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,16.2,14.4,25.2,14.4,2,4,0
+2026-06-08,6,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,16.8,3.6,28.8,18.0,3,3,0
+2026-06-08,7,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,7,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,15.6,7.2,28.8,14.4,2,4,0
+2026-06-08,7,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,30.0,25.2,39.6,25.2,2,4,0
+2026-06-08,8,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,8,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.2,7.2,10.8,10.8,1,5,0
+2026-06-08,8,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,14.4,7.2,18.0,18.0,2,4,0
+2026-06-08,9,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,9,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-08,9,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,9.0,3.6,14.4,9.0,3,3,0
+2026-06-08,10,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,10,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-08,10,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,13.8,3.6,32.4,9.0,5,1,0
+2026-06-08,11,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,11,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-08,11,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,14.4,3.6,21.6,16.2,3,3,0
+2026-06-08,12,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,12,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-08,12,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,12.6,3.6,14.4,14.4,1,5,0
+2026-06-08,13,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,13,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.2,3.6,14.4,10.8,3,3,0
+2026-06-08,13,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,15.0,7.2,25.2,14.4,2,4,0
+2026-06-08,14,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,14,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,1,5,0
+2026-06-08,14,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,12.6,3.6,21.6,12.6,5,1,0
+2026-06-08,15,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,15,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-08,15,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,28.2,3.6,57.6,27.0,4,2,0
+2026-06-08,16,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,16,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,1,5,0
+2026-06-08,16,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,25.2,25.2,25.2,25.2,0,6,0
+2026-06-08,17,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,17,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-08,17,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,24.6,3.6,28.8,28.8,1,5,0
+2026-06-08,18,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,18,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,11.4,10.8,14.4,10.8,1,5,0
+2026-06-08,18,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,36.0,3.6,54.0,39.6,6,0,0
+2026-06-08,19,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,19,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-08,19,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,19.8,10.8,36.0,18.0,6,0,0
+2026-06-08,20,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,20,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-08,20,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,13.2,3.6,21.6,12.6,4,2,0
+2026-06-08,21,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,21,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,19.2,14.4,28.8,14.4,2,4,0
+2026-06-08,21,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,20.4,14.4,25.2,21.6,4,2,0
+2026-06-08,22,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,22,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,15.6,14.4,18.0,14.4,2,4,0
+2026-06-08,22,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,35.4,14.4,46.8,39.6,3,3,0
+2026-06-08,23,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-08,23,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,16.8,14.4,28.8,14.4,1,5,0
+2026-06-08,23,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,30.0,18.0,36.0,32.4,6,0,0
+2026-06-09,0,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,0,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-09,0,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,30.6,21.6,39.6,28.8,5,1,0
+2026-06-09,1,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,1,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-09,1,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,24.0,14.4,32.4,25.2,6,0,0
+2026-06-09,2,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,2,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-09,2,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,33.6,14.4,54.0,32.4,5,1,0
+2026-06-09,3,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,3,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-09,3,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,35.4,21.6,54.0,28.8,4,2,0
+2026-06-09,4,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,4,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,4,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,27.6,18.0,32.4,28.8,6,0,0
+2026-06-09,5,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,5,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,21.6,18.0,39.6,18.0,1,5,0
+2026-06-09,5,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,30.0,25.2,32.4,30.6,6,0,0
+2026-06-09,6,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,6,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-09,6,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,15.6,7.2,25.2,16.2,4,2,0
+2026-06-09,7,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,7,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-09,7,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,31.8,14.4,118.8,14.4,1,5,0
+2026-06-09,8,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,8,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,11.4,10.8,14.4,10.8,1,5,0
+2026-06-09,8,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,16.2,7.2,18.0,18.0,1,5,0
+2026-06-09,9,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,19.2,7.2,21.6,21.6,1,5,0
+2026-06-09,9,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,10.8,18.0,14.4,3,3,0
+2026-06-09,9,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,19.2,3.6,54.0,14.4,2,4,0
+2026-06-09,10,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,10,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-09,10,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,23.4,10.8,50.4,10.8,4,2,0
+2026-06-09,11,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,79.2,79.2,79.2,79.2,0,6,0
+2026-06-09,11,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,9.6,3.6,10.8,10.8,1,5,0
+2026-06-09,11,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,13.2,3.6,25.2,10.8,3,3,0
+2026-06-09,12,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,12,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,13.8,10.8,28.8,10.8,1,5,0
+2026-06-09,12,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,10.8,3.6,14.4,14.4,2,4,0
+2026-06-09,13,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,27.0,21.6,54.0,21.6,1,5,0
+2026-06-09,13,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-09,13,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,17.4,3.6,32.4,18.0,3,3,0
+2026-06-09,14,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,14,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-09,14,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,15.0,7.2,25.2,14.4,5,1,0
+2026-06-09,15,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,27.0,21.6,54.0,21.6,1,5,0
+2026-06-09,15,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-09,15,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,11.4,3.6,21.6,10.8,4,2,0
+2026-06-09,16,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,16,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-09,16,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,32.4,18.0,79.2,18.0,2,4,0
+2026-06-09,17,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,17,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,10.8,32.4,10.8,1,5,0
+2026-06-09,17,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,28.2,18.0,79.2,18.0,1,5,0
+2026-06-09,18,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,22.8,21.6,25.2,21.6,2,4,0
+2026-06-09,18,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-09,18,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,16.2,3.6,32.4,16.2,4,2,0
+2026-06-09,19,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,19,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,10.8,21.6,10.8,2,4,0
+2026-06-09,19,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,16.2,7.2,21.6,19.8,3,3,0
+2026-06-09,20,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,20,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,13.2,10.8,14.4,14.4,2,4,0
+2026-06-09,20,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,19.2,14.4,21.6,19.8,4,2,0
+2026-06-09,21,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,21,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,16.8,10.8,36.0,10.8,2,4,0
+2026-06-09,21,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,22.2,10.8,28.8,23.4,5,1,0
+2026-06-09,22,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,22,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-09,22,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,18.0,7.2,32.4,16.2,5,1,0
+2026-06-09,23,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-09,23,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-09,23,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,30.0,21.6,39.6,28.8,6,0,0
+2026-06-10,0,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,0,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,23.4,18.0,50.4,18.0,1,5,0
+2026-06-10,0,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,21.0,10.8,39.6,19.8,5,1,0
+2026-06-10,1,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,1,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,19.8,14.4,46.8,14.4,0,6,0
+2026-06-10,1,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,18.0,10.8,25.2,18.0,4,2,0
+2026-06-10,2,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,2,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-10,2,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,31.2,14.4,39.6,39.6,2,4,0
+2026-06-10,3,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,3,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-10,3,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,37.8,21.6,57.6,39.6,6,0,0
+2026-06-10,4,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,4,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-10,4,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,37.2,18.0,57.6,39.6,4,2,0
+2026-06-10,5,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,5,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,16.8,14.4,18.0,18.0,2,4,0
+2026-06-10,5,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,30.6,21.6,39.6,30.6,6,0,0
+2026-06-10,6,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,20.4,14.4,21.6,21.6,1,5,0
+2026-06-10,6,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,19.2,7.2,43.2,7.2,2,4,0
+2026-06-10,6,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,14.4,3.6,25.2,12.6,5,1,0
+2026-06-10,7,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,7,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,19.8,10.8,28.8,19.8,3,3,0
+2026-06-10,7,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,49.8,14.4,104.4,30.6,3,3,0
+2026-06-10,8,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,8,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-10,8,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,38.4,18.0,100.8,25.2,3,3,0
+2026-06-10,9,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,9,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,3.6,46.8,10.8,3,3,0
+2026-06-10,9,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,20.4,3.6,72.0,14.4,3,3,0
+2026-06-10,10,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,10,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,12.6,3.6,14.4,14.4,1,5,0
+2026-06-10,10,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,4.2,3.6,7.2,3.6,6,0,0
+2026-06-10,11,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,11,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,16.8,14.4,28.8,14.4,1,5,0
+2026-06-10,11,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,9.6,3.6,14.4,10.8,3,3,0
+2026-06-10,12,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,12,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,7.2,39.6,14.4,3,3,0
+2026-06-10,12,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,7.2,3.6,10.8,7.2,3,3,0
+2026-06-10,13,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,13,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,9.6,3.6,10.8,10.8,2,4,0
+2026-06-10,13,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,7.2,3.6,14.4,3.6,4,2,0
+2026-06-10,14,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,14,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,12.6,3.6,14.4,14.4,1,5,0
+2026-06-10,14,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,10.8,3.6,18.0,10.8,3,3,0
+2026-06-10,15,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,15,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-10,15,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,24.0,3.6,50.4,21.6,6,0,0
+2026-06-10,16,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,16,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,12.0,10.8,18.0,10.8,1,5,0
+2026-06-10,16,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,32.4,3.6,79.2,32.4,4,2,0
+2026-06-10,17,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,17,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,12.0,10.8,18.0,10.8,1,5,0
+2026-06-10,17,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,18.6,3.6,21.6,21.6,1,5,0
+2026-06-10,18,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,18,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.2,7.2,10.8,10.8,1,5,0
+2026-06-10,18,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,36.6,18.0,108.0,21.6,3,3,0
+2026-06-10,19,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,19,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-10,19,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,39.0,14.4,108.0,28.8,4,2,0
+2026-06-10,20,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,20,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-10,20,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,15.6,3.6,25.2,16.2,5,1,0
+2026-06-10,21,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,79.2,79.2,79.2,79.2,0,6,0
+2026-06-10,21,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,15.6,10.8,39.6,10.8,1,5,0
+2026-06-10,21,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,20.4,7.2,32.4,19.8,5,1,0
+2026-06-10,22,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,22,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-10,22,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,25.8,14.4,32.4,27.0,3,3,0
+2026-06-10,23,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-10,23,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-10,23,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,30.6,21.6,39.6,32.4,5,1,0
+2026-06-11,0,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,0,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,17.4,14.4,32.4,14.4,1,5,0
+2026-06-11,0,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,33.0,25.2,39.6,32.4,4,2,0
+2026-06-11,1,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,1,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,15.6,14.4,21.6,14.4,1,5,0
+2026-06-11,1,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,19.2,3.6,36.0,14.4,6,0,0
+2026-06-11,2,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,2,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-11,2,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,31.2,25.2,46.8,28.8,5,1,0
+2026-06-11,3,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,3,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,19.2,18.0,25.2,18.0,1,5,0
+2026-06-11,3,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,36.0,21.6,50.4,36.0,3,3,0
+2026-06-11,4,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,4,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-11,4,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,28.8,14.4,39.6,30.6,6,0,0
+2026-06-11,5,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,5,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-11,5,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,31.8,21.6,46.8,30.6,6,0,0
+2026-06-11,6,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,6,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,24.6,14.4,39.6,19.8,3,3,0
+2026-06-11,6,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,13.2,3.6,28.8,12.6,6,0,0
+2026-06-11,7,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,31.8,21.6,82.8,21.6,1,5,0
+2026-06-11,7,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-11,7,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,25.2,3.6,61.2,21.6,4,2,0
+2026-06-11,8,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,8,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.2,7.2,10.8,10.8,1,5,0
+2026-06-11,8,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,10.8,3.6,18.0,10.8,3,3,0
+2026-06-11,9,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,9,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,22.8,10.8,28.8,25.2,5,1,0
+2026-06-11,9,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,9.6,3.6,10.8,10.8,1,5,0
+2026-06-11,10,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,10,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,19.2,10.8,46.8,14.4,2,4,0
+2026-06-11,10,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,13.8,3.6,43.2,9.0,4,2,0
+2026-06-11,11,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,11,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,15.0,10.8,36.0,10.8,1,5,0
+2026-06-11,11,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,7.2,3.6,14.4,3.6,4,2,0
+2026-06-11,12,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,12,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,16.8,14.4,21.6,14.4,3,3,0
+2026-06-11,12,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,5.4,3.6,14.4,3.6,5,1,0
+2026-06-11,13,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,19.2,14.4,21.6,21.6,2,4,0
+2026-06-11,13,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-11,13,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,25.2,7.2,57.6,10.8,3,3,0
+2026-06-11,14,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,1,5,0
+2026-06-11,14,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,16.8,10.8,32.4,14.4,2,4,0
+2026-06-11,14,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,17.4,7.2,21.6,18.0,3,3,0
+2026-06-11,15,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,15,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-11,15,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,18.6,3.6,21.6,21.6,1,5,0
+2026-06-11,16,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,16,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,12.6,10.8,21.6,10.8,1,5,0
+2026-06-11,16,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,38.4,3.6,75.6,25.2,3,3,0
+2026-06-11,17,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,17,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-11,17,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,12.6,3.6,14.4,14.4,1,5,0
+2026-06-11,18,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,18,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-11,18,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,11.4,3.6,18.0,12.6,3,3,0
+2026-06-11,19,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,8.4,7.2,14.4,7.2,1,5,0
+2026-06-11,19,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,10.8,21.6,10.8,2,4,0
+2026-06-11,19,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,45.6,3.6,111.6,21.6,4,2,0
+2026-06-11,20,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,20,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-11,20,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,19.8,10.8,36.0,18.0,4,2,0
+2026-06-11,21,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,21,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-11,21,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,18.0,3.6,36.0,21.6,6,0,0
+2026-06-11,22,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,22,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-11,22,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,21.0,10.8,32.4,18.0,6,0,0
+2026-06-11,23,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-11,23,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,13.8,10.8,14.4,14.4,1,5,0
+2026-06-11,23,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,23.4,7.2,32.4,25.2,4,2,0
+2026-06-12,0,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,0,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-12,0,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,34.2,25.2,36.0,36.0,2,4,0
+2026-06-12,1,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,1,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-12,1,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,24.6,21.6,28.8,25.2,6,0,0
+2026-06-12,2,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,2,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-12,2,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,31.2,18.0,46.8,30.6,5,1,0
+2026-06-12,3,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,3,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-12,3,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,37.2,28.8,43.2,39.6,5,1,0
+2026-06-12,4,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,4,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,18.0,18.0,18.0,18.0,0,6,0
+2026-06-12,4,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,35.4,18.0,46.8,37.8,3,3,0
+2026-06-12,5,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,5,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,20.4,18.0,32.4,18.0,1,5,0
+2026-06-12,5,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,27.0,18.0,28.8,28.8,6,0,0
+2026-06-12,6,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,6,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,19.2,14.4,28.8,14.4,2,4,0
+2026-06-12,6,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,19.2,3.6,28.8,19.8,4,2,0
+2026-06-12,7,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,7,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,23.4,14.4,39.6,16.2,3,3,0
+2026-06-12,7,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,18.6,3.6,21.6,21.6,1,5,0
+2026-06-12,8,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,8,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,46.8,10.8,118.8,10.8,2,4,0
+2026-06-12,8,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,52.2,3.6,118.8,28.8,4,2,0
+2026-06-12,9,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,9,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,13.8,10.8,25.2,10.8,2,4,0
+2026-06-12,9,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,9.0,3.6,14.4,9.0,3,3,0
+2026-06-12,10,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,10,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-12,10,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,10.8,10.8,10.8,10.8,1,5,0
+2026-06-12,11,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,11,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,35.4,14.4,118.8,14.4,2,4,0
+2026-06-12,11,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,27.0,3.6,118.8,9.0,5,1,0
+2026-06-12,12,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,12,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,10.8,32.4,10.8,1,5,0
+2026-06-12,12,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,9.6,3.6,28.8,5.4,5,1,0
+2026-06-12,13,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,18.6,3.6,21.6,21.6,1,5,0
+2026-06-12,13,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,15.0,14.4,18.0,14.4,1,5,0
+2026-06-12,13,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,7.8,3.6,18.0,5.4,5,1,0
+2026-06-12,14,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,19.2,7.2,21.6,21.6,1,5,0
+2026-06-12,14,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-12,14,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,12.6,3.6,25.2,10.8,4,2,0
+2026-06-12,15,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,15,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-12,15,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,13.2,7.2,14.4,14.4,2,4,0
+2026-06-12,16,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,16,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,15.6,10.8,25.2,14.4,2,4,0
+2026-06-12,16,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,18.6,3.6,21.6,21.6,1,5,0
+2026-06-12,17,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,17,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,13.2,10.8,25.2,10.8,1,5,0
+2026-06-12,17,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,10.8,3.6,18.0,10.8,4,2,0
+2026-06-12,18,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,18,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-12,18,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,18.6,7.2,39.6,14.4,5,1,0
+2026-06-12,19,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,19,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,15.0,10.8,36.0,10.8,2,4,0
+2026-06-12,19,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,18.0,14.4,28.8,16.2,4,2,0
+2026-06-12,20,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,20,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,13.2,10.8,25.2,10.8,1,5,0
+2026-06-12,20,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,16.8,14.4,25.2,14.4,2,4,0
+2026-06-12,21,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,21,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,29.4,14.4,97.2,14.4,2,4,0
+2026-06-12,21,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,12.6,3.6,25.2,12.6,5,1,0
+2026-06-12,22,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,22,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,10.8,10.8,10.8,10.8,0,6,0
+2026-06-12,22,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,24.6,18.0,32.4,21.6,4,2,0
+2026-06-12,23,asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,6,21.6,21.6,21.6,21.6,0,6,0
+2026-06-12,23,asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,6,14.4,14.4,14.4,14.4,0,6,0
+2026-06-12,23,makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,6,24.0,18.0,28.8,25.2,5,1,0

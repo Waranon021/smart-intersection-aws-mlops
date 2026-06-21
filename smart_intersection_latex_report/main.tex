@@ -1,0 +1,480 @@
+\documentclass[11pt,a4paper]{article}
+
+% ------------------------------------------------------------
+% Package setup
+% ------------------------------------------------------------
+\usepackage{cmap}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{microtype}
+\DisableLigatures{encoding = *, family = *}
+
+\graphicspath{{figures/}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\setstretch{1.08}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=0pt,leftmargin=*}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=0pt,leftmargin=*}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+
+\newcommand{\coursecode}{AT87.9002 Selected Topic: Self-Driving Vehicles in Smart City}
+\newcommand{\studentname}{Waranon Neamtuptim}
+\newcommand{\studentid}{st125934}
+\newcommand{\instructor}{Dr. Branesh Madhavan Pillai}
+\newcommand{\institution}{Asian Institute of Technology}
+
+\begin{document}
+
+% ------------------------------------------------------------
+% Title page
+% ------------------------------------------------------------
+\begin{titlepage}
+\centering
+\vspace*{0.7cm}
+
+\includegraphics[width=0.23\textwidth]{ait_logo.png}\\[0.5cm]
+{\large \textbf{Asian Institute of Technology}}\\[0.15cm]
+{\normalsize Faculty of Advanced Science and Technology (FAST)}\\[1.0cm]
+
+{\Large \textbf{Smart Intersection Management for Mixed Traffic}}\\[0.25cm]
+{\large \textbf{A Cloud-Assisted Decision-Support Prototype for the Asok--Din Daeng / Makkasan Railway Crossing Area}}\\[1.1cm]
+
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{rl}
+\textbf{Course:} & \coursecode \\
+\textbf{Institution:} & \institution \\
+\textbf{Instructor:} & \instructor \\
+\textbf{Student:} & \studentname \\
+\textbf{Student ID:} & \studentid \\
+\textbf{Submission Type:} & Individual Take-Home Case Study Report \\
+\textbf{Submission Date:} & 21 June 2026 \\
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+
+\vfill
+
+\begin{minipage}{0.9\textwidth}
+\centering
+\textbf{Prototype scope.} This report proposes a full-scale smart intersection concept and implements a smaller working analytics prototype. The implemented part covers AWS data collection, traffic analytics, fuzzy risk scoring, machine-learning prediction, Athena SQL evidence, and a Streamlit dashboard. It does not directly control real traffic signals.
+\end{minipage}
+
+\vfill
+\end{titlepage}
+
+% ------------------------------------------------------------
+% Abstract
+% ------------------------------------------------------------
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+This report proposes a smart intersection management system for mixed traffic at the Asok--Din Daeng / Makkasan railway crossing area in Bangkok. The proposed full-scale architecture considers autonomous vehicles, human-driven vehicles, motorcycles, buses, and pedestrians by combining field sensing, roadside units, V2X communication, edge/cloud analytics, operator-facing recommendations, and monitoring. To support the proposal with practical evidence, a working analytics prototype was implemented using AWS Lambda, Amazon EventBridge, Amazon S3, local ETL processing, fuzzy risk scoring, machine-learning prediction, AWS Glue, Amazon Athena, and a Streamlit dashboard. The prototype collected 3,024 Longdo traffic-speed records from 6--12 June 2026 across three sampling points. Results show that the west approach had the lowest average speed, while the Makkasan crossing reference point produced several high-priority crossing-protection and queue-spillback warnings. The project should be understood as a decision-support prototype rather than a deployed traffic-signal controller. Its contribution is to demonstrate how cloud-assisted traffic data collection, short-term prediction, fuzzy risk analysis, and dashboard-based recommendations can support a future intelligent intersection system for dense urban traffic.
+
+\vspace{0.25cm}
+\noindent\textbf{Keywords:} smart intersection, mixed traffic, AWS data pipeline, fuzzy risk scoring, machine learning prediction, decision support, V2X, urban traffic analytics.
+
+% ------------------------------------------------------------
+% Executive summary
+% ------------------------------------------------------------
+\section*{Executive Summary}
+\addcontentsline{toc}{section}{Executive Summary}
+This report proposes an intelligent intersection management system for mixed traffic near the Asok--Din Daeng / Makkasan railway crossing area in Bangkok. The problem is not only general congestion. It is a mixed-traffic safety problem involving human-driven vehicles, motorcycles, buses, pedestrians, and future autonomous vehicles near a railway crossing where queue spillback can become dangerous. A full-scale deployment architecture is proposed using road-user sensing, roadside infrastructure, V2X communication, edge/cloud analytics, decision-support logic, and traffic-operator monitoring.
+
+A working prototype was also implemented to show a practical part of that architecture. The prototype collects Longdo Traffic API data using AWS Lambda and Amazon EventBridge, stores raw JSON in Amazon S3, processes the data through local ETL, feature engineering, fuzzy risk scoring, machine-learning prediction, and recommendation generation, then uploads curated outputs for AWS Glue, Athena, and Streamlit dashboard analysis. The prototype collected 3,024 records across three sampling points from 6--12 June 2026. The west approach had the lowest average speed at 15.58 km/h and the highest predicted congestion index at 0.69. The Makkasan crossing reference point produced the highest priority warnings, including crossing-protection and queue-spillback recommendations.
+
+The system should be viewed as a decision-support prototype, not a real traffic-signal controller. Its value is that it turns simple traffic-speed observations into dashboard evidence, short-term prediction, and operator-facing recommendations. This makes it a feasible smart city prototype and a useful foundation for future integration with physical sensors, signal-phase data, bus GPS, pedestrian counts, and V2X-ready roadside units.
+
+\newpage
+\tableofcontents
+\newpage
+
+% ------------------------------------------------------------
+\section{Introduction and Problem Context}
+
+Dense urban intersections are difficult operating environments for both human-driven and automated vehicles. Road users behave differently: motorcycles may filter between lanes, buses need more stopping and turning space, pedestrians cross near public transport facilities, and private vehicles can queue unpredictably. These issues become more important near railway crossings because queue spillback can trap vehicles close to the crossing area.
+
+This case study focuses on the Asok--Din Daeng / Makkasan railway crossing area in Bangkok. The location is suitable for a smart intersection study because it has dense traffic, nearby public transport activity, complex road geometry, and a safety-sensitive railway crossing context. The project objective is to propose an intelligent intersection management system that can support autonomous vehicles, motorcycles, buses, pedestrians, and human-driven vehicles in dense urban traffic. The implemented component is a decision-support analytics prototype rather than a direct real-time signal-control deployment.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{fig01_case_study_location.png}
+    \caption{Case study location near the Asok--Din Daeng / Makkasan railway crossing area.}
+    \label{fig:location}
+\end{figure}
+
+The design is guided by three practical questions:
+\begin{enumerate}
+    \item How can traffic-speed observations be transformed into understandable congestion and safety-risk indicators?
+    \item How can short-term prediction support earlier traffic-management action?
+    \item How can AWS-based data collection and analytics provide credible evidence for a smart city prototype?
+\end{enumerate}
+
+% ------------------------------------------------------------
+\section{Literature and Technology Review}
+
+Smart intersection design needs a clear boundary between automation, decision support, and real-world control. SAE J3016 is useful because it defines levels of driving automation from Level 0 to Level 5, helping avoid vague claims about ``self-driving'' capability \cite{sae_j3016}. For system architecture, ARC-IT provides a common reference architecture for planners and engineers designing ITS systems; this supports the idea that a smart intersection should connect vehicles, infrastructure, communication, control logic, and operators rather than treating each component separately \cite{arcit}.
+
+Safety is central to this report. NHTSA describes automated driving systems in terms of their actual operational capability and safety implications rather than simple labels \cite{nhtsa_av}. Therefore, this project does not claim to replace traffic engineers or traffic police. It proposes a system that can assist them with evidence, warnings, and recommendations.
+
+The uploaded traffic impact assessment paper is especially relevant to the dashboard part of this project. Chan et al. show that traffic impact assessment can be improved through spatial and temporal visual analytics, data cleaning, transformation, heat maps, bar plots, and level-of-service analysis based on volume-to-capacity ratios \cite{chan_visual_traffic}. Their paper also emphasizes that visual analytics can make traffic results easier for authorities to understand and use for decision-making. This directly supports the choice to build a dashboard rather than only producing raw CSV files.
+
+Other visual analytics work also supports this direction. Lee et al. developed a visual analytics system for monitoring and forecasting road traffic congestion, showing that interactive visualization can help traffic managers understand congestion patterns \cite{lee_visual_analytics}. Traffic prediction surveys also show that statistical, machine-learning, and deep-learning methods are commonly used for short-term traffic forecasting in intelligent transportation systems \cite{yuan_survey_prediction}. In this prototype, a short-term speed prediction model is used not as a perfect forecast, but as an early-warning signal for the recommendation layer.
+
+V2X communication is relevant to the proposed full-scale architecture because future roadside units could communicate with connected vehicles and infrastructure. A recent V2X roadside-unit proof of concept for adaptive intersection control shows how V2X can support safer and more efficient intersection behavior \cite{evans_v2x}. However, V2X hardware was outside the implemented prototype scope. Research on deep reinforcement learning for traffic signal control also shows potential for adaptive signal timing, but real deployment requires strong safety validation and governance \cite{rasheed_drl_tsc}.
+
+The implemented prototype uses AWS as the cloud-assisted analytics layer. Amazon EventBridge Scheduler is used because it can invoke AWS targets such as Lambda functions on a schedule \cite{aws_eventbridge}. Amazon S3 is suitable for storing raw and curated data as objects in a data lake style \cite{aws_s3}. AWS Glue Data Catalog stores metadata for Athena-ready tables \cite{aws_glue}. Amazon Athena supports SQL analysis directly on S3 data, which makes it appropriate for showing evidence from the collected data without setting up a full database server \cite{aws_athena}.
+
+% ------------------------------------------------------------
+\section{Proposed System Architecture}
+
+\subsection{Full-Scale Smart Intersection Deployment Concept}
+
+Figure~\ref{fig:proposed_architecture} presents the proposed full-scale smart intersection deployment architecture. This is the target architecture for a real deployment, not the complete implementation delivered in this project. The design includes road users, field sensors, roadside units, traffic signal controllers, V2X communication, edge/cloud analytics, recommendation logic, and operator monitoring.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig02_proposed_full_scale_architecture.png}
+    \caption{Proposed full-scale smart intersection deployment architecture. Field infrastructure and V2X components are proposed future deployment components, while analytics and dashboard components are partially implemented in this project.}
+    \label{fig:proposed_architecture}
+\end{figure}
+
+The architecture is divided into five layers:
+\begin{itemize}
+    \item \textbf{Road users:} autonomous vehicles, human-driven cars, motorcycles, buses, and pedestrians.
+    \item \textbf{Intersection field layer:} cameras, LiDAR/radar, roadside sensors, pedestrian buttons, RSUs, and traffic signal controllers.
+    \item \textbf{Communication layer:} V2I/V2X communication and 4G/5G/fiber networks.
+    \item \textbf{Edge/cloud analytics:} data fusion, object/event detection, congestion and risk analysis, traffic prediction, and decision logic.
+    \item \textbf{Recommendation and monitoring layer:} traffic-management recommendations, adaptive signal-timing suggestions, operator alerts, bus/emergency priority suggestions, dashboard, and reports.
+\end{itemize}
+
+The key design principle is that the system should support traffic operators instead of replacing operational authority. Real signal timing changes, railway-crossing protection, and bus-priority policies require institutional approval, field calibration, and safety validation.
+
+\subsection{Implemented Prototype Scope}
+
+The implemented prototype focuses on the analytics and decision-support subset of the full architecture. It does not use real cameras, LiDAR, RSU hardware, or traffic signal controller integration. Instead, it uses traffic-speed data from the Longdo Traffic API as a practical proxy for traffic conditions near the case-study location.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig03_implemented_aws_pipeline.png}
+    \caption{Implemented AWS data pipeline architecture for smart intersection analytics.}
+    \label{fig:aws_pipeline}
+\end{figure}
+
+The prototype workflow is:
+\begin{enumerate}
+    \item Amazon EventBridge triggers AWS Lambda every 10 minutes.
+    \item Lambda calls the Longdo Traffic API for three sampling points.
+    \item Raw JSON files are stored in Amazon S3 using a year/month/day/hour folder structure.
+    \item Local processing performs ETL, feature engineering, fuzzy risk scoring, ML prediction, and recommendation generation.
+    \item Curated CSV outputs are uploaded back to S3.
+    \item AWS Glue catalogs Athena-ready tables.
+    \item Athena SQL and Streamlit visualize the analytical outputs.
+\end{enumerate}
+
+% ------------------------------------------------------------
+\section{Methodology and Implementation}
+
+\subsection{Data Collection}
+
+Traffic data were collected for three sampling points around the Asok--Din Daeng / Makkasan railway crossing area:
+\begin{itemize}
+    \item Makkasan Crossing Reference
+    \item Asok--Din Daeng West Approach
+    \item Asok--Din Daeng East Approach
+\end{itemize}
+
+The raw data include collection timestamp, requested coordinates, API response road name, direction, speed, source type, and snapped coordinates. The collection frequency was set to 10 minutes to provide enough temporal detail while staying within API limits.
+
+\subsection{Data Processing and Feature Engineering}
+
+The raw JSON files were flattened into row-level CSV data. The analytical pipeline added temporal features such as date, hour, rush-hour indicators, and sequential hour index. Traffic speed values were capped for analysis to reduce the effect of extreme speed outliers. This is important because API-based road-speed data may sometimes return values that are not representative of the local crossing condition.
+
+The visual analytics paper by Chan et al. uses richer traffic impact assessment inputs such as lane-level traffic counts, vehicle types, saturation flow, passenger car units, and volume-to-capacity ratios \cite{chan_visual_traffic}. This project did not have those field inputs. Because of that, it does not calculate formal level of service (LOS). Instead, it uses speed-based congestion, fuzzy risk, and short-term prediction as a practical prototype-level substitute. This is a limitation, but it is also a clear future upgrade path.
+
+\subsection{Fuzzy Risk Scoring}
+
+A fuzzy risk score was used to convert traffic conditions into interpretable risk categories. The score considers speed, congestion tendency, queue-spillback risk, and crossing context. Fuzzy logic was chosen because traffic risk is not always binary. A point may be moderately congested, partially risky, or approaching a queue-spillback condition. This makes fuzzy scoring useful for decision-support interpretation.
+
+\subsection{Machine Learning Prediction}
+
+The ML layer predicts next 10-minute speed. Several models were compared:
+\begin{itemize}
+    \item Last Value Baseline
+    \item Linear Regression
+    \item Random Forest
+    \item Gradient Boosting
+    \item MLP Neural Network
+\end{itemize}
+
+The best model was selected by RMSE. The prediction output was then used to upgrade recommendations when the next 10-minute condition appeared worse than the current state.
+
+\subsection{Recommendation Generation}
+
+The recommendation layer combines current fuzzy risk and predicted traffic condition. It generates traffic-management suggestions such as normal monitoring, proactive queue-spillback watch, crossing-protection warning, critical crossing protection, downstream-clearance priority before extending green phase, and bus priority only when downstream clearance is available. These recommendations are designed as operator-facing decision support, not direct signal-control commands.
+
+% ------------------------------------------------------------
+\section{Technical Analysis and Results}
+
+\subsection{Dashboard Overview}
+
+Figure~\ref{fig:dashboard_overview} shows the Streamlit dashboard overview. The dashboard reports 3,024 records across three sampling points. The overall average speed is 20.20 km/h, the average fuzzy risk score is 39.79, high-priority records total 1,448, and ML-triggered recommendation upgrades total 1,257.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig04_streamlit_overview.png}
+    \caption{Streamlit dashboard overview showing KPI cards, risk by sampling point, recommendation state distribution, and point-level summary.}
+    \label{fig:dashboard_overview}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Traffic speed and congestion summary by sampling point.}
+\label{tab:traffic_summary}
+\small
+\begin{tabularx}{\textwidth}{p{3.7cm} p{3.0cm} r r r r}
+\toprule
+\textbf{Sampling Point} & \textbf{Road} & \textbf{Samples} & \textbf{Avg Speed} & \textbf{Pred. Speed} & \textbf{Pred. Cong.} \\
+\midrule
+Makkasan Crossing & Asok-Din Daeng Road & 1008 & 22.41 & 22.56 & 0.55 \\
+West Approach & Kamphaeng Phet 7 Road & 1008 & 15.58 & 15.60 & 0.69 \\
+East Approach & Connector Road & 1008 & 22.60 & 22.76 & 0.55 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Recommendation and priority summary by sampling point.}
+\label{tab:recommendation_summary}
+\scriptsize
+\begin{tabularx}{\textwidth}{p{3.8cm} r r r r r}
+\toprule
+\textbf{Sampling Point} & \textbf{ML Upg.} & \textbf{Max Pri.} & \textbf{Cross. Warn.} & \textbf{Queue Watch} & \textbf{Critical} \\
+\midrule
+Makkasan Crossing & 288 & 5 & 11 & 277 & 172 \\
+West Approach & 931 & 4 & 0 & 931 & 0 \\
+East Approach & 38 & 4 & 0 & 38 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The west approach shows the lowest average current speed at 15.58 km/h and the highest predicted congestion index at 0.69. This suggests that the west approach was the most congested sampling point during the collected period. The Makkasan crossing reference point has fewer ML-triggered upgrades than the west approach, but its maximum priority reaches 5 because crossing-related risk is more safety-critical.
+
+\subsection{Traffic Analytics}
+
+Figure~\ref{fig:traffic_analytics} shows traffic speed by hour and predicted congestion by point. Hourly speed varies across the day, while the west approach maintains the highest predicted congestion index. The data-source chart also shows that the Longdo API returned a mixture of real-time and predicted source types, which should be considered when interpreting the results.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig05_traffic_analytics.png}
+    \caption{Traffic analytics page showing capped speed by hour, predicted congestion by point, and Longdo source distribution.}
+    \label{fig:traffic_analytics}
+\end{figure}
+
+\subsection{Fuzzy Risk and Recommendations}
+
+Figure~\ref{fig:fuzzy_risk} shows fuzzy risk distribution and priority distribution. Most records are low or medium risk, but high and critical risk records still appear. The high-priority alert table highlights cases where the crossing reference point receives critical crossing-protection warnings.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig06_fuzzy_risk_priority.png}
+    \caption{Fuzzy risk and recommendation output, including risk level distribution, prediction-enhanced priority, and high-priority alerts.}
+    \label{fig:fuzzy_risk}
+\end{figure}
+
+Figure~\ref{fig:recommendation_examples} shows examples of action recommendations. These recommendations translate analytical states into operational language, such as preparing downstream-clearance priority or preparing crossing-clearance warnings.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig06_5_recommendation_examples.png}
+    \caption{Action recommendation examples generated for different prediction-enhanced states.}
+    \label{fig:recommendation_examples}
+\end{figure}
+
+\subsection{Machine Learning Results}
+
+Figure~\ref{fig:ml_comparison} shows the model comparison. Random Forest achieved the lowest RMSE of approximately 10.10 km/h, slightly better than Gradient Boosting and Linear Regression, and clearly better than the Last Value Baseline. The MLP Neural Network did not outperform the tree-based or linear models, which is reasonable because the data-collection period was short and the feature space was limited.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig07_model_comparison.png}
+    \caption{Machine learning model comparison for next 10-minute speed prediction.}
+    \label{fig:ml_comparison}
+\end{figure}
+
+Figure~\ref{fig:prediction_trend} shows current speed and predicted next 10-minute speed at the Makkasan crossing reference point. The model is not intended as a perfect traffic forecaster. Its role is to provide an additional early-warning signal for the recommendation layer.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig07_5_prediction_trend.png}
+    \caption{Current speed versus predicted next 10-minute speed at the Makkasan crossing reference point.}
+    \label{fig:prediction_trend}
+\end{figure}
+
+\subsection{AWS Evidence}
+
+Figure~\ref{fig:athena_evidence} shows a live Athena query result from the Streamlit dashboard. This is useful because it proves that the dashboard can query the cloud data lake instead of only showing static local screenshots.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig08_1_athena_high_priority_result.png}
+    \caption{Athena live query result for high-priority prediction-enhanced alerts.}
+    \label{fig:athena_evidence}
+\end{figure}
+
+The AWS evidence includes S3 prefix checks, Glue Data Catalog tables, and Athena query outputs. This demonstrates that the prototype is not only a local dashboard but also a cloud-assisted analytics workflow.
+
+% ------------------------------------------------------------
+\section{Safety, Risk, Ethics, and Policy Considerations}
+
+The proposed system supports safety by identifying potential queue-spillback and crossing-protection conditions before they become operationally severe. However, several safeguards are required before real deployment:
+\begin{itemize}
+    \item \textbf{Human-in-the-loop operation:} recommendations should be reviewed by traffic operators.
+    \item \textbf{No direct signal actuation in prototype:} the system should not automatically control traffic lights without validated field integration.
+    \item \textbf{False positives and false negatives:} incorrect risk warnings may cause unnecessary intervention or missed hazards.
+    \item \textbf{Sensor and API uncertainty:} Longdo speed data may be predicted rather than real-time; future deployment should combine multiple sensor sources.
+    \item \textbf{Equity and mixed-traffic safety:} bus priority, pedestrian protection, and motorcycle safety must be considered together rather than optimizing only private-vehicle speed.
+    \item \textbf{Privacy:} future camera-based deployment should avoid unnecessary personal identification and follow privacy-by-design principles.
+\end{itemize}
+
+The prototype is best understood as a decision-support system. It helps operators interpret traffic risk, but it does not replace professional traffic engineering judgment.
+
+% ------------------------------------------------------------
+\section{Evaluation Plan}
+
+The prototype can be evaluated through the following metrics:
+\begin{itemize}
+    \item \textbf{Prediction metrics:} RMSE, MAE, and $R^2$ for next 10-minute speed prediction.
+    \item \textbf{Risk metrics:} high-priority alert count, critical crossing-protection count, and queue-spillback watch count.
+    \item \textbf{Operational metrics:} average speed, predicted congestion index, and number of proactive recommendation upgrades.
+    \item \textbf{Cloud pipeline metrics:} Lambda execution success, S3 object creation, Glue table discovery, and Athena query success.
+    \item \textbf{Dashboard usability:} clarity of filters, readability of charts, and usefulness of action recommendations.
+\end{itemize}
+
+A future pilot could compare operator decisions with and without the dashboard. Traffic engineers could review historical periods and judge whether the recommended warnings are reasonable. If physical sensors become available, model accuracy and risk rules should be recalibrated using observed queue lengths, vehicle counts, signal phases, pedestrian crossing events, and incident logs.
+
+% ------------------------------------------------------------
+\section{Recommendations and Conclusion}
+
+This report proposed a full-scale smart intersection deployment architecture and implemented a cloud-assisted analytics prototype for the Asok--Din Daeng / Makkasan railway crossing area. The full deployment architecture includes road users, field sensing, V2X communication, edge/cloud analytics, recommendation logic, and operator monitoring. The implemented prototype focuses on the analytics subset using AWS data collection, S3 storage, local ETL, fuzzy risk scoring, ML prediction, Glue, Athena, and Streamlit.
+
+The results show that the west approach has the lowest average speed and the highest predicted congestion index, while the Makkasan crossing reference point produces high-priority crossing-protection warnings. ML prediction improves the system by triggering proactive recommendation upgrades, especially for queue-spillback and crossing-warning states.
+
+For future work, the system should be extended with physical sensors, direct signal-phase data, pedestrian counts, bus GPS data, incident labels, and V2X-ready roadside units. If lane-level vehicle counts and saturation-flow data become available, the next version should add PCU and LOS calculations similar to traffic impact assessment practice \cite{chan_visual_traffic}. A real deployment should remain human-in-the-loop until safety validation is completed. Overall, the prototype demonstrates a feasible path from traffic data collection to smart intersection decision support and provides a strong foundation for a smart city portfolio project.
+
+% ------------------------------------------------------------
+\section*{Student Declaration}
+\addcontentsline{toc}{section}{Student Declaration}
+I declare that this report was prepared for the individual take-home case study assignment in \coursecode. The implemented prototype, figures, data-processing outputs, and dashboard evidence are based on the project work described in this report. External sources are cited in the reference list.
+
+\newpage
+
+% ------------------------------------------------------------
+\begin{thebibliography}{12}
+
+\bibitem{sae_j3016}
+SAE International. ``SAE Levels of Driving Automation Refined for Clarity and International Audience.'' SAE International, 2021. Available: \url{https://www.sae.org/news/blog/sae-levels-driving-automation-clarity-refinements}
+
+\bibitem{arcit}
+U.S. Department of Transportation, Intelligent Transportation Systems Joint Program Office. ``Architecture Reference for Cooperative and Intelligent Transportation (ARC-IT).'' Available: \url{https://www.arc-it.net/}
+
+\bibitem{nhtsa_av}
+National Highway Traffic Safety Administration. ``Automated Vehicle Safety.'' Available: \url{https://www.nhtsa.gov/vehicle-safety/automated-vehicles-safety}
+
+\bibitem{chan_visual_traffic}
+J. C. Chan, N. Fahad, K. O. M. Goh, and C. Tee. ``Visual Analytic for Traffic Impact Assessment.'' \textit{International Journal on Informatics Visualization}, vol. 8, no. 3, pp. 1176--1184, 2024. doi: \url{https://doi.org/10.62527/joiv.8.3.2314}
+
+\bibitem{lee_visual_analytics}
+C. Lee et al. ``A Visual Analytics System for Exploring, Monitoring, and Forecasting Road Traffic Congestion.'' \textit{IEEE Transactions on Visualization and Computer Graphics}, vol. 26, no. 11, pp. 3133--3146, 2020. doi: \url{https://doi.org/10.1109/TVCG.2019.2922597}
+
+\bibitem{yuan_survey_prediction}
+H. Yuan and G. Li. ``A Survey of Traffic Prediction: From Spatio-Temporal Data to Intelligent Transportation.'' \textit{Data Science and Engineering}, vol. 6, pp. 63--85, 2021. doi: \url{https://doi.org/10.1007/s41019-020-00151-z}
+
+\bibitem{evans_v2x}
+M. Evans et al. ``Vehicle-to-Everything (V2X) Communication: A Roadside Unit for Adaptive Intersection Control of Autonomous Electric Vehicles.'' arXiv:2409.00866, 2024. Available: \url{https://arxiv.org/abs/2409.00866}
+
+\bibitem{rasheed_drl_tsc}
+F. Rasheed, K.-L. A. Yau, R. M. Noor, C. Wu, and Y.-C. Low. ``Deep Reinforcement Learning for Traffic Signal Control: A Review.'' \textit{IEEE Access}, vol. 8, pp. 208016--208044, 2020. doi: \url{https://doi.org/10.1109/ACCESS.2020.3034141}
+
+\bibitem{aws_eventbridge}
+Amazon Web Services. ``What is Amazon EventBridge Scheduler?'' AWS Documentation. Available: \url{https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html}
+
+\bibitem{aws_s3}
+Amazon Web Services. ``What is Amazon S3?'' AWS Documentation. Available: \url{https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html}
+
+\bibitem{aws_glue}
+Amazon Web Services. ``Data Discovery and Cataloging in AWS Glue.'' AWS Documentation. Available: \url{https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html}
+
+\bibitem{aws_athena}
+Amazon Web Services. ``What is Amazon Athena?'' AWS Documentation. Available: \url{https://docs.aws.amazon.com/athena/latest/ug/what-is.html}
+
+\end{thebibliography}
+
+\newpage
+\appendix
+
+% ------------------------------------------------------------
+\section{Appendix A: Additional AWS and Dashboard Evidence}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig08_3_s3_prefix_check.png}
+    \caption{S3 data lake prefix check showing raw, processed, curated, Athena-ready, reports, models, and Athena result prefixes.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig08_4_glue_catalog_tables.png}
+    \caption{AWS Glue Data Catalog tables created for Athena analysis.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig08_athena_live_query_selector.png}
+    \caption{Categorized Athena SQL query interface in the Streamlit dashboard.}
+\end{figure}
+
+% ------------------------------------------------------------
+\section{Appendix B: Notes for Reproducibility}
+
+The project repository should contain:
+\begin{itemize}
+    \item \texttt{src/} for data collection and processing scripts,
+    \item \texttt{dashboard/streamlit\_app.py} for the Streamlit dashboard,
+    \item \texttt{aws/athena/sample\_queries.sql} for Athena evidence queries,
+    \item \texttt{data/raw/} for downloaded raw JSON files,
+    \item \texttt{data/curated/} for local analytical CSV outputs,
+    \item \texttt{models/} for trained model artifacts,
+    \item \texttt{reports/} for tables, figures, and screenshots.
+\end{itemize}
+
+To compile this report in VS Code, install a LaTeX distribution such as TeX Live or MiKTeX, install the VS Code extension \textit{LaTeX Workshop}, open this folder, and build \texttt{main.tex}. A simple command-line build is:
+
+\begin{verbatim}
+pdflatex main.tex
+pdflatex main.tex
+\end{verbatim}
+
+\end{document}

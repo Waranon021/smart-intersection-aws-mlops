@@ -1,0 +1,21 @@
+project:
+  name: smart-intersection-aws-mlops
+  case_study: Asok-Din Daeng / Makkasan railway crossing area
+  timezone: Asia/Bangkok
+
+aws:
+  region: ap-southeast-7
+  s3_bucket: replace_with_your_s3_bucket_name
+  raw_prefix: raw/longdo_traffic_speed/
+  curated_prefix: curated/
+  athena_curated_prefix: athena_curated/
+  athena_database: smart_intersection_makkasan_athena_db
+  athena_output_location: s3://replace_with_your_s3_bucket_name/athena-results/
+
+longdo:
+  range: "0.001"
+  locale: th
+
+dashboard:
+  main_table: prediction_enhanced_recommendations.csv
+  summary_table: prediction_enhanced_summary_by_point.csv

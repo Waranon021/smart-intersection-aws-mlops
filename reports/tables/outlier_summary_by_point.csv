@@ -1,0 +1,4 @@
+﻿point_id,point_name,purpose,road,sample_count,outlier_count,capped_count,avg_raw_speed_kmh,max_raw_speed_kmh,avg_analysis_speed_kmh,max_analysis_speed_kmh,real_time_count,predicted_count,outlier_rate_pct
+asok_din_daeng_east_approach,Asok-Din Daeng east approach after railway crossing,traffic_speed_sampling,ถนนเชื่อมต่อ,1008,1,1,22.61,82.8,22.6,80.0,26,982,0.1
+asok_din_daeng_west_approach,Asok-Din Daeng west approach before railway crossing,traffic_speed_sampling,ถนนกำแพงเพชร 7,1008,5,5,15.75,118.8,15.58,80.0,131,877,0.5
+makkasan_crossing_reference,Asok-Din Daeng / Makkasan railway crossing reference point,case_reference,ถนนอโศก-ดินแดง,1008,13,13,22.79,118.8,22.41,80.0,691,317,1.29

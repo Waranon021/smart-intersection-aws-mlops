@@ -1,0 +1,6 @@
+﻿model,mae_kmh,rmse_kmh,r2_score
+Random Forest,4.7829,10.1045,0.155
+Gradient Boosting,4.59,10.1398,0.1491
+Linear Regression,4.8886,10.1581,0.146
+MLP Neural Network,5.4237,10.3937,0.1059
+Last Value Baseline,4.9644,12.3209,-0.2564

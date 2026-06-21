@@ -1,0 +1,10 @@
+﻿metric,value,description
+total_rows,3024,Total point-level records after flattening raw Longdo JSON files.
+unique_points,3,Number of unique traffic sampling points in the case study area.
+unique_roads,3,Number of unique road names after Longdo map snapping.
+missing_speed_rows,0,Records without usable traffic speed values.
+error_rows,0,Records with Lambda or API error messages.
+real_time_rows,848,Records labeled as real-time by Longdo.
+predicted_rows,2176,Records labeled as predicted by Longdo.
+start_time,2026-06-06 00:00:42+07:00,Earliest data collection timestamp in Bangkok time.
+end_time,2026-06-12 23:50:42+07:00,Latest data collection timestamp in Bangkok time.
