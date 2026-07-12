@@ -2,7 +2,7 @@
 
 A cloud-assisted decision-support prototype for the **Asok–Din Daeng / Makkasan railway crossing area** in Bangkok, Thailand.
 
-This project was developed for **AT87.9002 Selected Topic: Self-Driving Vehicles in Smart City** at the **Asian Institute of Technology (AIT)**. The project proposes a smart intersection management concept for mixed urban traffic and implements a working analytics prototype using **AWS**, **local data processing**, **fuzzy risk scoring**, **machine learning prediction**, **Amazon Athena SQL**, and a **Streamlit dashboard**.
+This project was developed for **AT87.9002 Selected Topic: Self-Driving Vehicles in Smart City** and ****AT87.9003 : Selected Topic: AI for Smart City** at the **Asian Institute of Technology (AIT)**. The project proposes a smart intersection management concept for mixed urban traffic and implements a working analytics prototype using **AWS**, **local data processing**, **fuzzy risk scoring**, **machine learning prediction**, **Amazon Athena SQL**, and a **Streamlit dashboard**.
 
 ---
 
@@ -543,7 +543,7 @@ The system should be understood as a proof-of-concept analytics prototype that s
 **Waranon Neamtuptim**
 Student ID: **st125934**
 GitHub: [Waranon021](https://github.com/Waranon021)
-Course: **AT87.9002 Selected Topic: Self-Driving Vehicles in Smart City**
+Course: **AT87.9002 Selected Topic: Self-Driving Vehicles in Smart City** and **AT87.9003 : Selected Topic: AI for Smart City**
 Institution: **Asian Institute of Technology (AIT)**
 Faculty: **Faculty of Advanced Science and Technology (FAST)**
 
