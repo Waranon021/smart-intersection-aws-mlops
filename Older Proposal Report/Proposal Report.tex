@@ -1,3 +1,5 @@
+% !TeX root = Proposal Report.tex
+% !TeX program = pdflatex
 % PROJECT CODE PRESENTATION NOTES
 % Purpose: compile the original AWS/Longdo smart-intersection report with figures, tables, references, and reproducibility notes.
 % Connection: figures and CSV-derived tables are produced by src/visualization and decision/model scripts before LaTeX compilation.
@@ -31,7 +33,8 @@
 \usepackage{microtype}
 \DisableLigatures{encoding = *, family = *}
 
-\graphicspath{{figures/}}
+% Supports both LaTeX Workshop build locations: this report folder or repository root.
+\graphicspath{{figures/}{./figures/}{Older Proposal Report/figures/}}
 
 \hypersetup{
     colorlinks=true,
@@ -505,7 +508,7 @@ To compile this report in VS Code, install a LaTeX distribution such as TeX Live
 
 \begin{verbatim}
 pdflatex main.tex
-pdflatex main.tex
+
 \end{verbatim}
 
 \end{document}
