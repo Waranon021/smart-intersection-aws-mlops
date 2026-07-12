@@ -501,16 +501,16 @@ Do not place signal or railway safety actuation behind a cloud-only dependency.
 
 Before presenting or regenerating the report:
 
-- [ ] Python dependencies install successfully.
-- [ ] `SUMO_HOME`, `sumo`, and `netconvert` are available.
-- [ ] Source validation passes.
-- [ ] Network generation and generated-network validation pass.
-- [ ] Fixed-time and fuzzy runs use the same demand and seed.
-- [ ] Runtime safety validation passes.
-- [ ] Overall metrics and every approach row are reviewed.
-- [ ] GUI screenshots come from the final fuzzy configuration.
-- [ ] LaTeX builds without missing figures or undefined references.
-- [ ] API keys, `.env`, credentials, and large raw outputs remain outside Git.
+- [x] Python dependencies install successfully.
+- [x] `SUMO_HOME`, `sumo`, and `netconvert` are available.
+- [x] Source validation passes.
+- [x] Network generation and generated-network validation pass.
+- [x] Fixed-time and fuzzy runs use the same demand and seed.
+- [x] Runtime safety validation passes.
+- [x] Overall metrics and every approach row are reviewed.
+- [x] GUI screenshots come from the final fuzzy configuration.
+- [x] LaTeX builds without missing figures or undefined references.
+- [x] API keys, `.env`, credentials, and large raw outputs remain outside Git.
 
 ---
 
