@@ -1,3 +1,14 @@
+"""Machine-learning comparison pipeline for next-10-minute traffic-speed prediction.
+
+Presentation role
+-----------------
+This file creates a time-ordered prediction target, trains multiple candidate models, compares
+MAE, RMSE, and R-squared against a last-value baseline, saves the best defensible model, and
+exports report tables and figures. prediction_enhanced_recommendations.py loads the saved artifact
+only when the trained model satisfies the selection logic. Comments explain leakage prevention,
+time-based splitting, model selection, and the limited-data interpretation required by the report.
+"""
+
 from pathlib import Path                                                       # Path library for stable project-folder navigation across terminal locations.
 
 import joblib                                                                  # Joblib library for saving trained scikit-learn model pipelines.

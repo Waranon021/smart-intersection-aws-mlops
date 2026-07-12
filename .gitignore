@@ -48,7 +48,14 @@ models/*.joblib
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+*.bbl
+*.blg
 
 # Temporary files
 *.tmp
 *.bak
+# SUMO generated network and experiment outputs
+sumo_scenario/asok_makkasan_final/*.net.xml
+data/sumo_outputs/*.csv
+data/curated/asok_makkasan_signal_control_*.csv
+reports/tables/asok_makkasan_signal_control_*.csv

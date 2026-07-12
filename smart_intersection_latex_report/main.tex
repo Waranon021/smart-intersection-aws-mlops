@@ -1,13 +1,7 @@
-\documentclass[11pt,a4paper]{article}
+% Springer Nature version of the original Proposal Report.
+% The original non-Springer PDF remains archived in Older Proposal Report.
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
 
-% ------------------------------------------------------------
-% Package setup
-% ------------------------------------------------------------
-\usepackage{cmap}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=1in]{geometry}
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{booktabs}
@@ -20,10 +14,17 @@
 \usepackage{enumitem}
 \usepackage{hyperref}
 \usepackage{xurl}
-\usepackage{titlesec}
-\usepackage{setspace}
-\usepackage{microtype}
-\DisableLigatures{encoding = *, family = *}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{listings}
 
 \graphicspath{{figures/}}
 
@@ -34,14 +35,11 @@
     urlcolor=blue
 }
 
-\setstretch{1.08}
 \setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=0pt,leftmargin=*}
 \setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=0pt,leftmargin=*}
 
-\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
-
-\newcommand{\coursecode}{AT87.9002 Selected Topic: Self-Driving Vehicles in Smart City}
+\raggedbottom
+\newcommand{\coursecode}{AT87.9003 : Selected Topic: AI for Smart City}
 \newcommand{\studentname}{Waranon Neamtuptim}
 \newcommand{\studentid}{st125934}
 \newcommand{\instructor}{Dr. Branesh Madhavan Pillai}
@@ -49,66 +47,25 @@
 
 \begin{document}
 
-% ------------------------------------------------------------
-% Title page
-% ------------------------------------------------------------
-\begin{titlepage}
-\centering
-\vspace*{0.7cm}
+\title[Cloud-Assisted Smart Intersection Proposal]{Smart Intersection Management for Mixed Traffic: A Cloud-Assisted Decision-Support Prototype for the Asok--Din Daeng / Makkasan Railway Crossing Area}
 
-\includegraphics[width=0.23\textwidth]{ait_logo.png}\\[0.5cm]
-{\large \textbf{Asian Institute of Technology}}\\[0.15cm]
-{\normalsize Faculty of Advanced Science and Technology (FAST)}\\[1.0cm]
+\author*[1]{\fnm{Waranon} \sur{Neamtuptim}}\email{st125934@ait.asia}
+\affil*[1]{\orgdiv{School of Engineering and Technology}, \orgname{Asian Institute of Technology}, \orgaddress{\city{Pathum Thani}, \country{Thailand}}}
 
-{\Large \textbf{Smart Intersection Management for Mixed Traffic}}\\[0.25cm]
-{\large \textbf{A Cloud-Assisted Decision-Support Prototype for the Asok--Din Daeng / Makkasan Railway Crossing Area}}\\[1.1cm]
+\abstract{This report proposes a smart intersection management system for mixed traffic at the Asok--Din Daeng / Makkasan railway crossing area in Bangkok. The full-scale concept considers autonomous vehicles, human-driven vehicles, motorcycles, buses and pedestrians by combining field sensing, roadside units, V2X communication, edge/cloud analytics, operator-facing recommendations and monitoring. A working decision-support prototype was implemented with AWS Lambda, Amazon EventBridge, Amazon S3, local ETL processing, fuzzy risk scoring, machine-learning prediction, AWS Glue, Amazon Athena and a Streamlit dashboard. The prototype collected 3,024 Longdo traffic-speed records from 6--12 June 2026 across three sampling points. The west approach had the lowest mean speed and highest congestion index, while the Makkasan crossing reference produced high-priority crossing-protection and queue-spillback warnings. The prototype does not directly actuate traffic signals; its contribution is a reproducible cloud-assisted workflow that converts limited speed observations into data-quality evidence, short-term forecasts, explainable fuzzy risk and operator recommendations. The report also defines a pathway toward field sensing, safety-certified edge control and future simulation-based validation.}
 
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{rl}
-\textbf{Course:} & \coursecode \\
-\textbf{Institution:} & \institution \\
-\textbf{Instructor:} & \instructor \\
-\textbf{Student:} & \studentname \\
-\textbf{Student ID:} & \studentid \\
-\textbf{Submission Type:} & Individual Take-Home Case Study Report \\
-\textbf{Submission Date:} & 21 June 2026 \\
-\end{tabular}
-\renewcommand{\arraystretch}{1}
+\keywords{smart intersection, mixed traffic, AWS data pipeline, fuzzy risk scoring, machine learning, decision support, V2X, traffic analytics}
 
-\vfill
+\maketitle
 
-\begin{minipage}{0.9\textwidth}
-\centering
-\textbf{Prototype scope.} This report proposes a full-scale smart intersection concept and implements a smaller working analytics prototype. The implemented part covers AWS data collection, traffic analytics, fuzzy risk scoring, machine-learning prediction, Athena SQL evidence, and a Streamlit dashboard. It does not directly control real traffic signals.
-\end{minipage}
+\begin{center}
+\small \textbf{Course:} \coursecode \quad
+\textbf{Student ID:} \studentid \quad
+\textbf{Instructor:} \instructor
+\end{center}
 
-\vfill
-\end{titlepage}
-
-% ------------------------------------------------------------
-% Abstract
-% ------------------------------------------------------------
-\section*{Abstract}
-\addcontentsline{toc}{section}{Abstract}
-This report proposes a smart intersection management system for mixed traffic at the Asok--Din Daeng / Makkasan railway crossing area in Bangkok. The proposed full-scale architecture considers autonomous vehicles, human-driven vehicles, motorcycles, buses, and pedestrians by combining field sensing, roadside units, V2X communication, edge/cloud analytics, operator-facing recommendations, and monitoring. To support the proposal with practical evidence, a working analytics prototype was implemented using AWS Lambda, Amazon EventBridge, Amazon S3, local ETL processing, fuzzy risk scoring, machine-learning prediction, AWS Glue, Amazon Athena, and a Streamlit dashboard. The prototype collected 3,024 Longdo traffic-speed records from 6--12 June 2026 across three sampling points. Results show that the west approach had the lowest average speed, while the Makkasan crossing reference point produced several high-priority crossing-protection and queue-spillback warnings. The project should be understood as a decision-support prototype rather than a deployed traffic-signal controller. Its contribution is to demonstrate how cloud-assisted traffic data collection, short-term prediction, fuzzy risk analysis, and dashboard-based recommendations can support a future intelligent intersection system for dense urban traffic.
-
-\vspace{0.25cm}
-\noindent\textbf{Keywords:} smart intersection, mixed traffic, AWS data pipeline, fuzzy risk scoring, machine learning prediction, decision support, V2X, urban traffic analytics.
-
-% ------------------------------------------------------------
-% Executive summary
-% ------------------------------------------------------------
 \section*{Executive Summary}
-\addcontentsline{toc}{section}{Executive Summary}
-This report proposes an intelligent intersection management system for mixed traffic near the Asok--Din Daeng / Makkasan railway crossing area in Bangkok. The problem is not only general congestion. It is a mixed-traffic safety problem involving human-driven vehicles, motorcycles, buses, pedestrians, and future autonomous vehicles near a railway crossing where queue spillback can become dangerous. A full-scale deployment architecture is proposed using road-user sensing, roadside infrastructure, V2X communication, edge/cloud analytics, decision-support logic, and traffic-operator monitoring.
-
-A working prototype was also implemented to show a practical part of that architecture. The prototype collects Longdo Traffic API data using AWS Lambda and Amazon EventBridge, stores raw JSON in Amazon S3, processes the data through local ETL, feature engineering, fuzzy risk scoring, machine-learning prediction, and recommendation generation, then uploads curated outputs for AWS Glue, Athena, and Streamlit dashboard analysis. The prototype collected 3,024 records across three sampling points from 6--12 June 2026. The west approach had the lowest average speed at 15.58 km/h and the highest predicted congestion index at 0.69. The Makkasan crossing reference point produced the highest priority warnings, including crossing-protection and queue-spillback recommendations.
-
-The system should be viewed as a decision-support prototype, not a real traffic-signal controller. Its value is that it turns simple traffic-speed observations into dashboard evidence, short-term prediction, and operator-facing recommendations. This makes it a feasible smart city prototype and a useful foundation for future integration with physical sensors, signal-phase data, bus GPS, pedestrian counts, and V2X-ready roadside units.
-
-\newpage
-\tableofcontents
-\newpage
+The case study addresses mixed-traffic safety and congestion beside the Makkasan railway, where queue spillback can obstruct the crossing. The full deployment concept combines road-user sensing, roadside infrastructure, V2X, edge/cloud analytics and operator monitoring. The implemented prototype covers the analytics portion: scheduled Longdo data collection, S3 storage, ETL, fuzzy risk, machine-learning prediction, recommendation generation, Glue/Athena queries and a Streamlit dashboard. Across 3,024 observations, the west approach recorded the lowest average speed (15.58~km/h) and highest predicted congestion index (0.69). The system is therefore presented as decision support rather than a deployed signal controller. Its main value is the traceable transformation of simple traffic observations into forecasts and actionable operator evidence, forming a foundation for later integration with signal phases, physical detectors, bus GPS, pedestrian counts and railway-safe local control.
 
 % ------------------------------------------------------------
 \section{Introduction and Problem Context}
@@ -234,6 +191,31 @@ The best model was selected by RMSE. The prediction output was then used to upgr
 
 The recommendation layer combines current fuzzy risk and predicted traffic condition. It generates traffic-management suggestions such as normal monitoring, proactive queue-spillback watch, crossing-protection warning, critical crossing protection, downstream-clearance priority before extending green phase, and bus priority only when downstream clearance is available. These recommendations are designed as operator-facing decision support, not direct signal-control commands.
 
+\subsection{SUMO Circulation Revision and Rejected Orange Connector}
+
+A revised interpretation retains the roads highlighted in pink as normal two-lane bidirectional roads with one lane in each direction. At the approaches highlighted in blue, arterial vehicles may either continue straight or turn left into a pink road. A four-lane connecting road in the orange area was also evaluated as an alternative network intervention.
+
+The orange alternative assigned two lanes to continue into the north-west pink road and two lanes to turn right toward North/east. Full SUMO testing showed that this additional connection overloaded the compact junction cluster, increased railway spillback, and produced persistent gridlock under the common demand profile. The orange connector was therefore rejected and removed from the final proposed network. This negative result is retained as design evidence: adding road capacity at one short link does not improve system performance when downstream storage and railway-crossing capacity remain binding constraints.
+
+The final controller also corrects side-road starvation. Ordinary short-zone clearance is triggered by stopped or blocked traffic rather than every moving detector observation, and it cannot interrupt a side-road green before the 20-second minimum has elapsed. Railway protection remains an immediate override. In the one-hour validation run, the two previously under-served approaches increased from 10 and 9 green seconds to 580 and 553 green seconds. Compared with fixed timing, the final Fuzzy controller reduced average waiting time by 10.22\% and queue pressure by 30.53\%, while average speed increased by 0.66\% and congestion decreased by 2.42\%.
+
+\begin{table*}[t]
+\centering
+\caption{Final circulation decisions after testing the orange connector alternative.}
+\begin{tabular}{p{0.28\textwidth} p{0.62\textwidth}}
+\toprule
+\textbf{Location} & \textbf{Modeling decision} \\
+\midrule
+Pink-box roads & Two-lane bidirectional operation with one lane in each direction. \\
+Blue-box approaches & Arterial vehicles may continue straight or turn left into the adjacent pink road. \\
+Orange connector test & Four-lane reopening tested with two straight lanes and two right-turn lanes. \\
+Orange connector decision & Rejected and removed because the simulated alternative increased gridlock and railway spillback. \\
+Final control status & Fuzzy control operates without a vehicle connection through the orange area. \\
+\bottomrule
+\end{tabular}
+\label{tab:sumo_circulation_correction}
+\end{table*}
+
 % ------------------------------------------------------------
 \section{Technical Analysis and Results}
 
@@ -248,12 +230,13 @@ Figure~\ref{fig:dashboard_overview} shows the Streamlit dashboard overview. The 
     \label{fig:dashboard_overview}
 \end{figure}
 
-\begin{table}[H]
+\begin{table*}[t]
 \centering
 \caption{Traffic speed and congestion summary by sampling point.}
 \label{tab:traffic_summary}
 \small
-\begin{tabularx}{\textwidth}{p{3.7cm} p{3.0cm} r r r r}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{3.7cm} p{3.0cm} r r r r}
 \toprule
 \textbf{Sampling Point} & \textbf{Road} & \textbf{Samples} & \textbf{Avg Speed} & \textbf{Pred. Speed} & \textbf{Pred. Cong.} \\
 \midrule
@@ -261,15 +244,17 @@ Makkasan Crossing & Asok-Din Daeng Road & 1008 & 22.41 & 22.56 & 0.55 \\
 West Approach & Kamphaeng Phet 7 Road & 1008 & 15.58 & 15.60 & 0.69 \\
 East Approach & Connector Road & 1008 & 22.60 & 22.76 & 0.55 \\
 \bottomrule
-\end{tabularx}
-\end{table}
+\end{tabular}
+}
+\end{table*}
 
-\begin{table}[H]
+\begin{table*}[t]
 \centering
 \caption{Recommendation and priority summary by sampling point.}
 \label{tab:recommendation_summary}
 \scriptsize
-\begin{tabularx}{\textwidth}{p{3.8cm} r r r r r}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{3.8cm} r r r r r}
 \toprule
 \textbf{Sampling Point} & \textbf{ML Upg.} & \textbf{Max Pri.} & \textbf{Cross. Warn.} & \textbf{Queue Watch} & \textbf{Critical} \\
 \midrule
@@ -277,8 +262,9 @@ Makkasan Crossing & 288 & 5 & 11 & 277 & 172 \\
 West Approach & 931 & 4 & 0 & 931 & 0 \\
 East Approach & 38 & 4 & 0 & 38 & 0 \\
 \bottomrule
-\end{tabularx}
-\end{table}
+\end{tabular}
+}
+\end{table*}
 
 The west approach shows the lowest average current speed at 15.58 km/h and the highest predicted congestion index at 0.69. This suggests that the west approach was the most congested sampling point during the collected period. The Makkasan crossing reference point has fewer ML-triggered upgrades than the west approach, but its maximum priority reaches 5 because crossing-related risk is more safety-critical.
 

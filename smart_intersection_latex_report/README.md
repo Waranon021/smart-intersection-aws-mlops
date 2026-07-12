@@ -1,6 +1,8 @@
-# Smart Intersection LaTeX Report - Revised Version
+# Smart Intersection Proposal Report - Springer Nature Format
 
 Main file: `main.tex`
+
+This folder contains the original cloud-assisted smart-intersection proposal, now reformatted with the official Springer Nature `sn-jnl` class. The pre-Springer version is preserved in `../Older Proposal Report/`.
 
 Recommended build command from this folder:
 

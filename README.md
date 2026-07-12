@@ -16,6 +16,28 @@ The implemented prototype focuses on the analytics and decision-support layer. I
 
 ---
 
+## Final SUMO Extension
+
+A cleaned offline SUMO experiment extends the original AWS decision-support prototype without replacing the real-data evidence. The final proposal includes unequal-lane carriageways, a one-way curved slip road, normal two-lane bidirectional pink-box roads, blue-box straight/left movements, two real railway-crossing nodes, deterministic train events, a fixed-time baseline, and a safety-constrained adaptive fuzzy controller.
+
+The blue-box approaches allow arterial traffic to continue straight or turn left into the pink roads. The pink roads retain normal two-way operation with one lane in each direction. A four-lane orange connecting road was evaluated as an alternative, but the simulation produced severe gridlock and railway spillback; therefore the connector is excluded from the final proposed network.
+
+The final controller guarantees at least 20 seconds of side-road green before an ordinary short-zone clearance request may interrupt it. Clearance is triggered by stopped or blocked short-zone traffic instead of every moving detector observation; an approaching train remains an immediate safety override. Under the final one-hour demand, the two previously starved approaches receive 580 and 553 green seconds, respectively.
+
+The latest geometry correction uses the user-supplied satellite reference near **13°45'01.1"N, 100°33'49.6"E**. The modeled upper and lower road centerlines are now **32 m apart instead of 120 m**, while the previously approved topology and lane counts remain unchanged. Old SUMO result CSV files are intentionally excluded because all results must be regenerated after the geometry correction.
+
+Important guides:
+
+- [`RUN_COMPACT_LAYOUT_FINAL.md`](RUN_COMPACT_LAYOUT_FINAL.md): exact validation, build, experiment, GUI, and output commands for the corrected layout;
+- [`RUN_ASOK_MAKKASAN_SUMO.md`](RUN_ASOK_MAKKASAN_SUMO.md): original beginner commands and general result interpretation;
+- [`CODE_PRESENTATION_GUIDE.md`](CODE_PRESENTATION_GUIDE.md): file-by-file explanation of the code layers and pipeline connection;
+- [`CODE_DOCUMENTATION_AUDIT.md`](CODE_DOCUMENTATION_AUDIT.md): comment and documentation coverage for the final package;
+- [`sumo_scenario/asok_makkasan_final/SCENARIO_GEOMETRY.md`](sumo_scenario/asok_makkasan_final/SCENARIO_GEOMETRY.md): corrected compact geometry, detector lengths, and modeling boundary.
+
+The SUMO model is a controlled simplified simulation. It does not claim survey-grade geometry or real traffic-signal deployment.
+
+---
+
 ## 2. Main Objectives
 
 The project has the following objectives:
@@ -402,6 +424,30 @@ Detailed AWS documentation is available in [AWS Architecture](aws/architecture/a
 
 ---
 
+
+## Final Rail-Close SUMO Safety Release
+
+The final SUMO scenario keeps the tightly spaced road and railway geometry: 32 m between the upper
+and lower road centerlines and 60 m between the west and east signal columns. Two real SUMO
+`rail_crossing` nodes and bidirectional train routes remain in the network.
+
+The adaptive controller now coordinates each signal before the track with the signal after the
+track. Entry traffic is released only after downstream clearance is physically green, the short
+exit zone has storage space, and no railway block is active. Exact detector bounds, map-verified
+the excluded orange connector, keep-clear junctions, spillback holds, yellow/all-red transitions,
+and runtime validation are included.
+
+Run the final pipeline from the repository root:
+
+```powershell
+python -m src.simulation.run_asok_makkasan_full_pipeline
+```
+
+Implementation details and report wording are documented in
+[SHORT_ROAD_RAILWAY_PROTECTION_FINAL.md](SHORT_ROAD_RAILWAY_PROTECTION_FINAL.md).
+
+---
+
 ## 15. Data Policy
 
 Raw JSON files from the API are excluded from GitHub because they contain many timestamped files and make the repository unnecessarily large.
@@ -506,3 +552,10 @@ Faculty: **Faculty of Advanced Science and Technology (FAST)**
 ## 20. License and Usage
 
 This project is developed for academic coursework and portfolio demonstration. External use should credit the author and should not treat the prototype as a certified traffic control system.
+
+### Final rail-close demand calibration
+
+The final SUMO scenario uses a heavy but operational synthetic demand profile calibrated for the
+6.0-9.2 m railway-adjacent storage links. Road-flow periods are 1.75 times the former wide-layout
+stress-test periods; bus and train schedules are unchanged. This prevents geometry-driven total
+gridlock from hiding the effect of signal control while retaining visible congestion for the report.

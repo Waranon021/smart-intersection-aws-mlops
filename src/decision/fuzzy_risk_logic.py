@@ -1,3 +1,21 @@
+"""Fuzzy risk-scoring pipeline for the original Longdo/AWS decision-support dataset.
+
+Presentation role
+-----------------
+This file converts speed, congestion, crossing context, rush-hour context, and sudden speed-drop
+features into interpretable low, medium, high, and critical risk outputs. It reads
+data/curated/congestion_features.csv from src/features/build_congestion_features.py and produces
+row-level fuzzy risk plus point-level summary tables used by recommendations, charts, and the
+Streamlit dashboard.
+
+Distinction from SUMO fuzzy control
+----------------------------------
+This risk model analyzes observed/API-derived traffic conditions and generates decision-support
+risk categories. src/decision/fuzzy_signal_controller.py is a separate model used inside SUMO
+and accepts queue length, waiting time, pedestrian demand, bus priority, and congestion level.
+Keeping both models separate prevents simulation control logic from overwriting the AWS evidence.
+"""
+
 from pathlib import Path                                                       # Path library for stable project-folder navigation across terminal locations.
 import pandas as pd                                                            # Pandas library for tabular fuzzy-rule calculation and CSV export.
 

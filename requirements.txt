@@ -1,10 +1,13 @@
-pandas
-numpy
-matplotlib
-scikit-learn
-joblib
-boto3
-python-dotenv
-pyyaml
-streamlit
-plotly
+# Original AWS/Longdo analytics and dashboard dependencies.
+# The SUMO extension imports traci and sumolib directly from %SUMO_HOME%\tools,
+# so pip installation of SUMO Python packages is not required.
+pandas          # Tabular ETL, feature engineering, fuzzy-risk analysis, ML preparation, and dashboard data loading.
+numpy           # Numerical arrays and model-compatible numeric operations.
+matplotlib      # Static report figures exported by visualization and prediction scripts.
+scikit-learn    # Regression models, preprocessing pipelines, evaluation metrics, and model comparison.
+joblib          # Saving and loading the selected scikit-learn model artifact.
+boto3           # AWS Lambda/S3/Glue/Athena access and optional live dashboard evidence.
+python-dotenv   # Local environment-variable loading for development configuration.
+pyyaml          # YAML configuration support for future centralized configuration use.
+streamlit       # Interactive local decision-support dashboard.
+plotly          # Interactive dashboard charts.

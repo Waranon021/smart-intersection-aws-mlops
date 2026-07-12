@@ -1,0 +1,108 @@
+FINAL SHORT-ROAD / RAILWAY-CROSSING VALIDATION LOG
+===================================================
+
+Release scope
+-------------
+Coordinate reference: 13°45'01.1"N, 100°33'49.6"E
+Upper/lower road centerline spacing: 32.0 m
+West/east signal-column spacing: 60.0 m
+Railway: real bidirectional SUMO rail corridor
+Road/rail intersections: two SUMO rail_crossing junctions
+Generated railway-adjacent road-lane range: 6.00-9.20 m
+Simulation horizon in the release configuration: 3,600 s
+Road-demand calibration: period multiplier 1.75 for 14 non-bus road flows
+Bus and train schedules: unchanged
+
+Static source validation
+------------------------
+Status: PASSED
+Nodes: 18
+Edges: 24
+Connections: 50
+Routes: 12
+Chronologically ordered demand elements: 23
+Lane-area detectors: 31
+Short railway storage zones: 4
+Verified rail-close heavy demand: 14 road flows use period scale 1.75
+Verified one-way, one-lane curved left-turn slip road
+Verified pink-box two-lane bidirectional roads
+Verified blue-box straight and left-turn movement options
+Verified rejected orange connector is absent from the final network
+Verified two real rail_crossing nodes and bidirectional train routes
+Verified 32 m / 60 m rail-close geometry
+Verified protected transitions, maximum green, short-road protection, and fuzzy actions
+
+Generated-network validation
+----------------------------
+Status: PASSED
+Generated non-internal lanes checked: 58
+Lane-area detectors checked: 31
+Railway-adjacent generated lane-length range: 6.00-9.20 m
+Detector confinement: no E2 detector crosses an adjacent lane or junction
+Railway topology: two real rail_crossing junctions and bidirectional train edges
+Geometry-build warnings: none
+
+Direct SUMO smoke test
+----------------------
+Status: PASSED
+SUMO version used in the package QA environment: 1.27.1
+Duration: full 3,600-second simulation from simulation.sumocfg
+Process exit status: 0
+Route-order warnings: none
+Ignored routes/flows: none
+Emergency braking/stopping warnings: none
+Collision warnings: none
+Teleport warnings: none
+Purpose: confirms that the generated network, routes, detectors, and railway logic load and run for the complete configured horizon without TraCI actuation.
+
+TraCI controller safety QA
+--------------------------
+Status: PASSED
+Duration: full 3,600-second controller run
+Fuzzy rows checked: 32,400
+Controlled approach rows checked: 28,800
+Unique TLS-second states checked: 14,400
+Completed yellow intervals: 328
+Completed all-red intervals: 338
+Maximum-green cap transition events: 135
+Maximum normal green before protected transition: 44 s
+Direct incompatible green-to-green switches: 0
+Maximum-green violations under competing demand: 0
+Short-road railway release invariant violations: 0
+Documented maximum-green exception seconds:
+  no_competing_demand = 20
+  railway_downstream_clearance = 245
+  short_zone_clearance = 3669
+  short_zone_preclear_wait = 60
+Downstream pre-clearance request seconds:
+  upper corridor = 2755
+  lower corridor = 2600
+Coordinated entry-release seconds:
+  upper corridor = 2387
+  lower corridor = 2432
+Fuzzy short-zone spillback seconds after coordination:
+  upper corridor = 40
+  lower corridor = 35
+
+Functional QA KPI note
+----------------------
+The corrected 3,600-second topology produced the following controlled-approach macro averages:
+  Waiting metric: baseline 18.857 s, fuzzy 16.929 s (-10.224%)
+  Queue pressure: baseline 5.412, fuzzy 3.760 (-30.525%)
+  Detector speed: baseline 16.030 km/h, fuzzy 16.136 km/h (+0.661%)
+  Congestion level: baseline 0.496, fuzzy 0.484 (-2.419%)
+The waiting-time trade-off is retained honestly; the controller is not claimed to improve every KPI.
+
+Final acceptance on the user's Windows machine
+----------------------------------------------
+The release ZIP intentionally excludes QA SUMO result CSV files. Run the default 3,600-second pipeline on the target Windows/SUMO installation:
+
+  python -m src.simulation.run_asok_makkasan_full_pipeline
+
+The final report dataset is accepted only when the console contains:
+
+  Generated-network validation passed.
+  Runtime result validation passed.
+  Asok-Makkasan full SUMO pipeline completed successfully.
+
+The resulting 3,600-second CSV files, not the 900-second package QA, must be used for final figures and report claims.

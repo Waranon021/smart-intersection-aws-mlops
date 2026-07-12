@@ -1,21 +1,24 @@
+# Central human-readable configuration for the original AWS/Longdo analytics prototype.
+# Python scripts currently use explicit Path constants; this file documents deployment values
+# for AWS setup, report explanation, and future configuration refactoring.
 project:
-  name: smart-intersection-aws-mlops
-  case_study: Asok-Din Daeng / Makkasan railway crossing area
-  timezone: Asia/Bangkok
+  name: smart-intersection-aws-mlops                 # Repository and portfolio project name.
+  case_study: Asok-Din Daeng / Makkasan railway crossing area  # Geographic case-study label used across report and dashboard.
+  timezone: Asia/Bangkok                             # Local interpretation for collection timestamps and rush-hour analysis.
 
 aws:
-  region: ap-southeast-7
-  s3_bucket: replace_with_your_s3_bucket_name
-  raw_prefix: raw/longdo_traffic_speed/
-  curated_prefix: curated/
-  athena_curated_prefix: athena_curated/
-  athena_database: smart_intersection_makkasan_athena_db
-  athena_output_location: s3://replace_with_your_s3_bucket_name/athena-results/
+  region: ap-southeast-7                             # AWS Thailand region used by Lambda, S3, Glue, and Athena evidence.
+  s3_bucket: replace_with_your_s3_bucket_name        # Deployment placeholder; real bucket name should remain outside public source when necessary.
+  raw_prefix: raw/longdo_traffic_speed/              # Partitioned JSON written by aws/lambda/fetch_longdo_traffic_to_s3.py.
+  curated_prefix: curated/                           # Analytical CSV outputs uploaded after local processing.
+  athena_curated_prefix: athena_curated/             # Query-ready S3 prefix registered through AWS Glue.
+  athena_database: smart_intersection_makkasan_athena_db  # Athena database referenced by dashboard live-query functions.
+  athena_output_location: s3://replace_with_your_s3_bucket_name/athena-results/  # Required Athena query-result location.
 
 longdo:
-  range: "0.001"
-  locale: th
+  range: "0.001"                                     # Small map-query radius around each configured sampling coordinate.
+  locale: th                                         # Thai locale preserves original Longdo road names before English display mapping.
 
 dashboard:
-  main_table: prediction_enhanced_recommendations.csv
-  summary_table: prediction_enhanced_summary_by_point.csv
+  main_table: prediction_enhanced_recommendations.csv  # Primary Streamlit dataset created by the final recommendation pipeline.
+  summary_table: prediction_enhanced_summary_by_point.csv  # Point-level KPI summary displayed by the dashboard.

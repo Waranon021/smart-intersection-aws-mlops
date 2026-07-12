@@ -1,0 +1,4 @@
+﻿scenario_type,controlled_sample_count,avg_waiting_time_sec,avg_queue_pressure,avg_speed_kmh,avg_congestion_level,upper_spillback_step_count,lower_spillback_step_count,upper_clearance_request_step_count,lower_clearance_request_step_count
+baseline_fixed_time,28800,18.857,5.412,16.03,0.496,0,111,2990,3000
+fuzzy_control,28800,16.929,3.76,16.136,0.484,40,35,2755,2600
+fuzzy_minus_baseline_percent,,-10.224,-30.525,0.661,-2.419,,,,

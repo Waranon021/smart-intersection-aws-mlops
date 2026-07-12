@@ -1,0 +1,10 @@
+﻿approach_id,tls_id,controlled_edge_ids,controlled_approach,lane_count,baseline_avg_waiting_time_sec,fuzzy_avg_waiting_time_sec,waiting_time_change_pct,baseline_avg_queue_pressure,fuzzy_avg_queue_pressure,queue_pressure_change_pct,baseline_avg_speed_kmh,fuzzy_avg_speed_kmh,speed_change_pct,baseline_avg_congestion_level,fuzzy_avg_congestion_level,congestion_change_pct,fuzzy_extend_green_count,fuzzy_fairness_priority_count,fuzzy_bus_priority_green_count,fuzzy_railway_safety_hold_count,interpretation_scope
+east_lower_4lanes_to_west,east_lower_tls,east_lower_in,True,4,0.0,0.04,,0.0,0.007,,36.814,36.618,-0.532,0.074,0.079,6.757,0,0,0,121,controller_performance
+east_north_left_to_upper_east,east_upper_tls,east_vertical_north_in,True,1,0.326,57.257,17463.497,0.304,17.598,5688.816,25.656,3.426,-86.646,0.318,0.9,183.019,1753,939,7,0,controller_performance
+east_south_left_to_lower_west,east_lower_tls,east_vertical_south_in,True,1,75.561,4.42,-94.15,21.137,5.951,-71.846,1.24,11.615,836.694,0.945,0.673,-28.783,1087,20,7,0,controller_performance
+left_turn_slip_1lane_to_west,,,False,1,9.815,10.633,8.334,3.791,4.898,29.201,3.626,2.37,-34.639,0.862,0.78,-9.513,0,0,0,0,monitored_uncontrolled_slip
+lower_rail_5lanes_to_west,west_lower_tls,lower_rail_to_west_tls,True,5,8.698,1.597,-81.639,0.167,0.076,-54.491,8.272,11.89,43.738,0.541,0.317,-41.405,0,0,0,121,controller_performance
+upper_rail_4lanes_to_east,east_upper_tls,upper_rail_to_east,True,4,8.033,1.56,-80.58,0.198,0.126,-36.364,8.73,12.122,38.855,0.527,0.333,-36.812,0,0,1,141,controller_performance
+upper_west_3lanes_to_east,west_upper_tls,west_upper_in,True,3,0.0,0.095,,0.0,0.033,,36.796,36.298,-1.353,0.072,0.085,18.056,0,11,8,141,controller_performance
+west_north_left_to_upper_east,west_upper_tls,west_vertical_north_in,True,1,52.622,5.414,-89.712,20.888,4.17,-80.036,1.562,13.082,737.516,0.941,0.632,-32.837,528,9,9,0,controller_performance
+west_south_4lanes_left_to_west,west_lower_tls,west_vertical_south_to_tls,True,4,5.615,65.052,1058.54,0.605,2.118,250.083,9.171,4.034,-56.014,0.551,0.855,55.172,0,1369,0,0,controller_performance

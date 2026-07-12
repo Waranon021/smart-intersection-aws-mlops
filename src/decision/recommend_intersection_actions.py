@@ -1,3 +1,14 @@
+"""Rule-based operational recommendation layer for the original fuzzy-risk dataset.
+
+Presentation role
+-----------------
+This file translates fuzzy risk categories and crossing context into human-readable monitoring,
+queue-spillback, downstream-clearance, crossing-protection, bus-priority, and pedestrian-safety
+recommendations. The output remains decision support for operators rather than commands sent to
+real traffic controllers. prediction_enhanced_recommendations.py later upgrades these states with
+next-10-minute machine-learning predictions.
+"""
+
 from pathlib import Path                                                       # Path library for stable project-folder navigation across terminal locations.
 import pandas as pd                                                            # Pandas library for rule-based recommendation tables and summary outputs.
 

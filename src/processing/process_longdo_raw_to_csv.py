@@ -1,3 +1,14 @@
+"""Local ETL pipeline that converts partitioned Longdo raw JSON files into processed and curated CSV evidence.
+
+Presentation role
+-----------------
+This file reads downloaded S3 raw objects, flattens nested API records, standardizes timestamps
+and road fields, adds basic temporal columns, creates data-quality summaries, and exports the
+clean row-level table consumed by feature engineering. The code follows the cloud workflow: S3
+raw download occurs before this script; congestion features and fuzzy risk scoring occur after it.
+Detailed comments beside each transformation make field provenance explainable during a demo.
+"""
+
 import json                                                                    # JSON library for reading raw Longdo API response files.
 from pathlib import Path                                                       # Path library for stable folder navigation across Windows, macOS, and Linux.
 import pandas as pd                                                            # Pandas library for table transformation, aggregation, and CSV export.

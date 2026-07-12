@@ -1,0 +1,328 @@
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{listings}
+\usepackage{url}
+
+\raggedbottom
+\theoremstyle{thmstyleone}\newtheorem{remark}{Remark}
+
+\begin{document}
+
+\title[Fuzzy Continuation Report]{Fuzzy Continuation Report: Explainable Traffic-Signal Control for a Railway-Constrained Mixed Urban Intersection}
+
+\author*[1]{\fnm{Waranon} \sur{Neamtuptim}}\email{st125934@ait.asia}
+\affil*[1]{\orgdiv{School of Engineering and Technology}, \orgname{Asian Institute of Technology}, \orgaddress{\city{Pathum Thani}, \country{Thailand}}}
+
+\abstract{This report continues an earlier smart-intersection proposal that used Longdo traffic observations, an AWS data pipeline, machine-learning speed prediction, and a dashboard for operational awareness. The continuation closes the main gap in that work: it converts observed conditions into second-by-second signal decisions in Simulation of Urban MObility (SUMO). The case study represents an asymmetric Bangkok intersection beside a railway, with short storage links, unequal lane counts, pedestrians, buses, and two railway-adjacent control corridors. An explainable Mamdani-style controller evaluates queue length, waiting time, pedestrian demand, bus priority, and congestion level. Railway occupancy and fairness are added as safety and anti-starvation inputs. A protected transition manager enforces minimum green, yellow, all-red, maximum green, hysteresis, short-road spillback protection, and train pre-clearance. Against an identical fixed-time demand scenario, the final fuzzy run reduced mean waiting time by 10.22\%, lane-normalised queue pressure by 30.53\%, congestion by 2.42\%, and remaining vehicles at termination by 40.4\%, while mean speed increased by 0.66\%. The results also show an important limitation: network averages can improve while individual approaches remain uneven. The contribution is therefore not a claim that fuzzy logic alone solves Bangkok congestion, but a reproducible controller design, a safety-aware integration pattern, and a transparent evaluation that identifies where calibration and field data are still needed.}
+
+\keywords{fuzzy logic, traffic signal control, SUMO, mixed urban traffic, railway crossing, bus priority, pedestrian demand, smart city}
+
+\maketitle
+
+\begin{center}
+\small \textbf{Course:} AT87.9003 : Selected Topic: AI for Smart City \quad
+\textbf{Student ID:} st125934 \quad
+\textbf{Instructor:} Dr. Branesh Madhavan Pillai
+\end{center}
+
+\section{Introduction and Problem Context}\label{sec:intro}
+
+Bangkok traffic management is difficult not only because demand is high, but because many junctions are physically irregular. The selected Asok--Makkasan case has unequal approaches, short links with little storage, turning movements that share lanes, and a railway running through the centre. A queue released too aggressively can fill the next short road, block the junction, and prevent another movement from clearing. A train introduces a second timing system that road signals must respect. Buses and pedestrians also need service, but unconditional priority can transfer delay to an already saturated approach.
+
+The original project, archived with this submission as the \emph{Proposal Report}, addressed the sensing and decision-support side. It collected traffic-speed observations for three reference points from 6--12 June 2026, stored and transformed the data through an AWS-oriented pipeline, calculated fuzzy risk, predicted near-term speed, and presented recommendations in a Streamlit dashboard. That work established a useful cloud analytics layer, but its recommendations did not actuate a signal or demonstrate how safety constraints should be handled.
+
+This continuation asks a more operational question: \emph{Can an explainable fuzzy controller distribute green time more effectively than a fixed schedule at this constrained site, while preserving railway, pedestrian, and transition safety?} The objectives are to: (i) reproduce the local road and rail constraints in SUMO; (ii) design membership functions and a traceable rule base for the five assignment inputs; (iii) add fairness and railway safeguards; (iv) compare adaptive and fixed-time control under identical demand and seed; and (v) document both benefits and unresolved weaknesses.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig01_case_study_location.png}
+\caption{Case-study location and surrounding transport context used in the original proposal. The continuation models the operational intersection and railway constraints rather than treating the location as a generic four-arm junction.}\label{fig:location}
+\end{figure}
+
+\section{Literature and Technology Review}\label{sec:lit}
+
+Traffic forecasting and signal control are related but different problems. Forecasting estimates a future traffic state from spatial and temporal observations \cite{yuan2021}; signal control decides which compatible movement should receive service now. Visual analytics is valuable because operators need to understand congestion patterns and model outputs rather than accept a single opaque recommendation \cite{lee2020,chan2024}. The first project therefore used cloud storage, SQL analysis, prediction, and a dashboard. The continuation retains this explainability requirement at controller level.
+
+Fuzzy control is appropriate when inputs are noisy, the site is asymmetric, and expert rules are easier to justify than a fully learned policy. The method expresses conditions such as ``queue is high'' or ``waiting is long'' with overlapping membership functions, so decisions change gradually rather than at one hard threshold. It also allows safety rules to be separated from optimisation. This is particularly useful beside a railway, where a train hold must not be weakened by an average traffic score. SUMO provides microscopic vehicle simulation, and TraCI provides online access to detectors, vehicles, and signal states \cite{sumo,sumotraCI}. More complex reinforcement-learning control is possible, but it demands careful reward design and safety validation; published reviews identify reproducibility, transfer, and realistic evaluation as continuing concerns \cite{rasheed2020}. For this assignment, a small interpretable rule base is more defensible.
+
+Transit priority also needs qualification. Giving every detected bus the highest priority can starve other movements and worsen spillback. The proposed controller therefore gates bus priority by railway state, waiting, and network congestion. Pedestrian demand is similarly served only in a safe window. This makes the controller multi-objective: efficiency is important, but safety and minimum access remain non-negotiable.
+
+\section{From the Original Proposal to the Continuation}\label{sec:bridge}
+
+Table~\ref{tab:phases} distinguishes the two project phases. The original work should not be read as discarded; it supplies the data-engineering and monitoring foundation. The continuation adds a local control loop and produces detailed logs that can later be uploaded to the same cloud architecture.
+
+\begin{table}[t]
+\caption{Relationship between the original proposal and this continuation.}\label{tab:phases}
+\begin{tabular}{p{0.20\linewidth}p{0.35\linewidth}p{0.35\linewidth}}
+\toprule
+Aspect & Proposal Report (Phase 1) & Fuzzy continuation (Phase 2)\\
+\midrule
+Primary question & What is happening and what is likely next? & Which movement should safely receive green now?\\
+Data & Longdo speed observations at three reference points & SUMO E2/lane detectors, vehicles, buses, pedestrians, and train state\\
+Intelligence & Fuzzy risk score and ML speed prediction & Mamdani-style movement priority and bounded green request\\
+Platform & AWS-oriented ETL, Athena and Streamlit & SUMO, TraCI and Python; outputs remain cloud-ready\\
+Output & Alerts, forecasts and recommendations & Protected signal state, audit fields and comparative KPIs\\
+Main limitation & No actuation or closed-loop test & Simulation assumptions and uneven approach-level performance\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Phase 1 dataset contained 3,024 records (1,008 per point). Average observed speeds were 22.41~km/h at the Makkasan crossing reference, 15.58~km/h on the west approach, and 22.60~km/h on the east approach. The west approach had the highest mean congestion index (0.69). These results motivated local adaptive control, but they were not used to claim calibrated turning flows: point-speed observations cannot identify complete origin--destination demand or saturation flow. The SUMO demand is therefore a controlled experimental scenario, not a digital twin.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\linewidth]{fig03_implemented_aws_pipeline.png}
+\caption{Implemented Phase 1 data path. The continuation can return SUMO/controller logs to the curated and reporting layers for later operational monitoring.}\label{fig:aws}
+\end{figure}
+
+\section{Proposed System Architecture}\label{sec:architecture}
+
+The complete concept has four layers. The sensing layer receives roadside detector, signal, bus, pedestrian-button, and railway information. The edge-control layer computes fuzzy priorities and applies protected transitions with low latency. The cloud layer stores raw and curated histories, trains forecasting models, and supports audits. The presentation layer exposes current state, recommendations, KPIs, and controller explanations. Figure~\ref{fig:fullarch} shows the original full-scale concept; the SUMO/TraCI prototype replaces physical sensors and controllers with simulated equivalents while preserving the interface logic.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig02_proposed_full_scale_architecture.png}
+\caption{Full-scale architecture carried forward from the Proposal Report. Fuzzy control belongs at the edge; AWS analytics supports history, forecasting and governance rather than safety-critical millisecond actuation.}\label{fig:fullarch}
+\end{figure}
+
+Every simulated second, the measurement module aggregates unique vehicles, halted vehicles, speed, waiting, lane count, pedestrian demand, bus demand, train proximity, and four short-zone states. Every ten seconds, the decision module evaluates each controlled movement. The transition manager then decides whether the request can be executed. This separation is intentional: fuzzy logic recommends priority, but a deterministic safety layer owns the signal.
+
+The output CSV records raw measurements, membership degrees, every rule activation, final score, selected action, current and pending movement, transition stage, elapsed green, deferral reason, railway state, and spillback action. This audit trail supports both debugging and public-sector accountability.
+
+\section{Methodology and Implementation}\label{sec:method}
+
+\subsection{Network and demand representation}
+
+The final network has 24 edges, 50 connections and 12 routes. It preserves unequal lane counts and two railway corridors. The narrow roads marked pink during design review are represented as ordinary two-way links. The blue-marked approach lanes support straight or left-turn movements where applicable. A proposed four-lane orange connector was tested but removed from the final design because it created another release path into the short railway storage area and caused gridlock. This rejected alternative is important: adaptive control cannot create physical storage that the network does not have.
+
+The scenario includes passenger cars, buses and trains, with pedestrian demand represented as a deterministic controller input. Both fixed and fuzzy experiments use the same network, vehicle demand, 1,800-s run, and random seed 42. The controlled analysis contains 28,800 movement-second samples per scenario. The railway warning region extends 500~m so road pre-clearance begins before the train occupies a crossing.
+
+\subsection{Fuzzy inputs and membership functions}
+
+Queue length is divided by incoming lane count to form queue pressure $q_p=q/L$. This prevents a five-lane approach from winning merely because it can contain more vehicles. Linear left-shoulder, triangular and right-shoulder functions are used. For example, the right-shoulder function is
+\begin{equation}
+\mu_{R}(x;a,b)=\begin{cases}0,&x\leq a\\(x-a)/(b-a),&a<x<b\\1,&x\geq b.\end{cases}
+\end{equation}
+Table~\ref{tab:membership} lists the implemented breakpoints. Values between breakpoints belong partly to adjacent sets.
+
+\begin{table*}[t]
+\caption{Implemented fuzzy inputs and membership breakpoints. LS = left shoulder (full until, zero after), Tri = triangle (left, peak, right), RS = right shoulder (zero until, full after).}\label{tab:membership}
+\scriptsize
+\begin{tabular}{p{0.16\textwidth}p{0.15\textwidth}p{0.18\textwidth}p{0.18\textwidth}p{0.25\textwidth}}
+\toprule
+Input & Low/short & Medium & High/long & Reason for use\\
+\midrule
+Queue pressure (veh/lane) & LS(0.5, 2.0) & Tri(1.0, 3.0, 5.5) & RS(3.0, 14.0) & Differentiates severe queues on short approaches\\
+Waiting time (s) & LS(10, 30) & Tri(20, 55, 90) & RS(75, 140) & Captures accumulating user delay\\
+Pedestrian demand (persons) & LS(4, 10) & Tri(6, 14, 22) & RS(18, 30) & Provides demand-responsive crossing service\\
+Congestion level (0--1) & LS(0.10, 0.35) & Tri(0.20, 0.55, 0.85) & RS(0.70, 0.95) & Combines low speed and saturation condition\\
+Bus priority & -- & -- & Binary at $\geq1$ & Identifies a waiting public-transport vehicle\\
+Fairness wait (s) & -- & -- & RS(60, 100) & Prevents persistent movement starvation\\
+Railway block & -- & -- & Binary & Hard safety condition, not a soft optimisation input\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Rule base and output}
+
+Rules use minimum for AND and maximum for aggregation. The priority output is a transparent 0--100 score; action classes are low (below 35), medium (35--59), high (60--79), and critical (80--100). The implementation uses the strongest activated rule rather than centroid defuzzification so the selected reason can be stated directly in each log row. Table~\ref{tab:rules} summarises the operational rule base.
+
+\begin{table*}[t]
+\caption{Controller rule base. The transition manager may defer a fuzzy request when a safety constraint is active.}\label{tab:rules}
+\begin{tabular}{p{0.06\linewidth}p{0.50\linewidth}p{0.16\linewidth}p{0.15\linewidth}}
+\toprule
+Rule & Antecedent & Consequent & Requested extension\\
+\midrule
+R1 & Railway block active & Railway safety hold, score 100 & 0 s\\
+R2 & Fairness high AND (queue medium/high OR waiting long) & Fairness-priority green, up to 96 & 18 s\\
+R3 & Bus present AND no railway block AND waiting evidence, congestion-gated & Bus-priority green, up to 92 & 20 s\\
+R4 & Queue high AND congestion high & Extend green, up to 85 & 16 s\\
+R5 & Queue high AND waiting long & Extend green, up to 82 & 16 s\\
+R6 & Queue, waiting and congestion all medium & Extend/monitor, up to 62 & 16 s\\
+R7 & Pedestrian high AND safe non-rail window & Pedestrian service, up to 68 & 8 s\\
+R8 & Any medium condition & Adaptive monitoring, up to 42 & 10 s\\
+R9 & Queue low AND wait short AND congestion low & Normal cycle, up to 20 & 10 s\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Bus priority is multiplied by a congestion gate $\max(0.25,1-\mu_{cong,high})$. A bus is therefore never ignored completely, but it also cannot repeatedly dominate a saturated corridor. Ordinary fuzzy extensions are capped at 20~s.
+
+\subsection{Protected transition and railway coordination}
+
+The applied state machine is
+\[
+\text{current green}\rightarrow4\text{-s yellow}\rightarrow2\text{-s all red}\rightarrow\text{next green}.
+\]
+Normal service has a 20-s minimum green, a 45-s maximum green, a 10-s review interval, and a 90-s fairness limit. Hysteresis avoids switching for small score differences. At the maximum, a competing call triggers clearance immediately; green may remain only if there is no competing demand or if railway downstream clearance requires it. Train protection remains an immediate override but still passes through yellow and all-red because the warning zone activates early.
+
+Short-zone logic monitors stopped or blocked traffic near the railway, rather than treating every moving detector observation as spillback. Before a train, the downstream signal clears the railway-adjacent segment while the upstream signal stops new entry. After the train, coordinated release restarts flow only when storage is available. This revision was central to fixing the early prototype, in which continuous short-zone intervention starved the two side roads.
+
+\begin{algorithm}[t]
+\caption{Safety-aware fuzzy control loop}\label{alg:controller}
+\begin{algorithmic}[1]
+\For{each simulation second}
+  \State collect detector, vehicle, pedestrian, bus, short-zone and train state
+  \State update railway latches and protected transition timers
+  \If{control review is due}
+    \For{each movement group}
+      \State compute memberships, rule strengths, priority and requested action
+    \EndFor
+    \State select fairness-critical demand; otherwise select maximum priority
+  \EndIf
+  \State apply railway/spillback override or enforce minimum/maximum green
+  \If{a safe movement change is required}
+    \State execute yellow $\rightarrow$ all-red $\rightarrow$ selected green
+  \EndIf
+  \State log decision, reason, transition and performance fields
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\section{Technical Analysis and Results}\label{sec:results}
+
+\subsection{Phase 1 analytics recap}
+
+The dashboard in Fig.~\ref{fig:dashboard} connected observed speed, congestion, fuzzy risk, predictions and recommendations. It demonstrated that a complete smart-city solution needs more than a controller: operators require data quality checks, historical context and understandable alerts. However, a speed prediction is not a signal plan. The continuation therefore evaluates actual network response.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{fig04_streamlit_overview.png}
+\caption{Phase 1 Streamlit overview retained as the monitoring component of the combined architecture.}\label{fig:dashboard}
+\end{figure}
+
+\subsection{Network-level comparison}
+
+Table~\ref{tab:overall} reports the final controlled-period comparison. Waiting and queue pressure improved materially, while speed changed only slightly because the network remains physically constrained and includes train interruption. Lower-corridor spillback fell from 111 to 35 recorded steps; the fuzzy controller also recorded 40 upper-corridor spillback steps, showing that it redistributed rather than eliminated local blocking. At termination, 463 vehicles remained under fuzzy control versus 777 under fixed time, a 40.4\% reduction.
+
+\begin{table}[t]
+\caption{Fixed-time baseline versus final fuzzy controller (28,800 controlled movement-second samples per scenario).}\label{tab:overall}
+\begin{tabular}{lrrr}
+\toprule
+Metric & Fixed time & Fuzzy & Change\\
+\midrule
+Mean waiting time (s) & 18.857 & 16.929 & $-10.224\%$\\
+Mean queue pressure (veh/lane) & 5.412 & 3.760 & $-30.525\%$\\
+Mean speed (km/h) & 16.030 & 16.136 & $+0.661\%$\\
+Mean congestion level & 0.496 & 0.484 & $-2.419\%$\\
+Lower spillback steps & 111 & 35 & $-68.468\%$\\
+Vehicles remaining at end & 777 & 463 & $-40.4\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fairness, stability and approach-level interpretation}
+
+The runtime validator found 328 yellow and 338 all-red state seconds, demonstrating that changes were staged rather than commanded as unsafe instantaneous switches. It counted 135 maximum-green-cap events; the longest ordinary green before transition was 44~s. There were 60 pre-clear waiting seconds, 3,669 short-zone clearance interventions, 2,387 upper and 2,432 lower coordinated-release steps. All encoded safety checks passed.
+
+The two side-road movement groups that were nearly starved in the early implementation improved from only 10 and 9 green seconds to 580 and 553 seconds. Nevertheless, per-approach results remain uneven. For example, the east-north single-lane movement averaged 57.26~s waiting in the final fuzzy run, and the west-south movement averaged 65.05~s. Other railway and side approaches improved strongly. This is why the aggregate improvements should be interpreted as evidence of feasibility, not final calibration. The next tuning objective should minimise the maximum approach delay or a percentile delay, not only the network mean.
+
+\subsection{Visual controller sequence}
+
+Figures~\ref{fig:balanced}--\ref{fig:posttrain} are the final SUMO GUI evidence requested for the continuation. Cyan lane areas are detector visualisations, yellow shapes are vehicles, and the thin red/green stop-line colours are SUMO signal states. The screenshots should not be confused with earlier hand-drawn red or pink design annotations.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth,trim=0 15 0 15,clip]{fig09_balanced.png}
+\caption{Final fuzzy simulation at 500~s: normal multi-approach operation before the railway event. The controller distributes service among unequal approaches while respecting short-link storage.}\label{fig:balanced}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth,trim=0 15 0 15,clip]{fig10_side_green.png}
+\caption{Simulation at 760~s: minimum-green service protects a side-road movement from repeated interruption. (The original image filename used ``ms''; SUMO simulation time shown in the GUI is seconds.)}\label{fig:sidegreen}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth,trim=0 15 0 15,clip]{fig11_rail_preclear.png}
+\caption{Simulation at 824~s: early railway pre-clearance. Upstream entry is restricted while downstream space is released before the train occupies the crossing.}\label{fig:preclear}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth,trim=0 15 0 15,clip]{fig12_post_train.png}
+\caption{Simulation at 900~s: coordinated post-train queue release. Road flow restarts only after the protected crossing and short-zone conditions permit entry.}\label{fig:posttrain}
+\end{figure*}
+
+\section{Safety, Risk, Ethics and Policy Considerations}\label{sec:safety}
+
+\textbf{Fail-safe authority.} Railway and signal safety must remain deterministic and independently certified. A fuzzy score may request service but must never bypass interlocking, yellow, all-red, pedestrian clearance, or emergency response. Loss of detector or communication data should fall back to a validated fixed plan and railway hold.
+
+\textbf{Fair access.} Mean delay can hide a severe burden on one minor approach, pedestrians, buses, motorcycles or people with limited mobility. The logs therefore preserve movement-level metrics and fairness wait. A deployment decision should publish maximum/95th-percentile waiting and pedestrian service compliance in addition to network averages.
+
+\textbf{Privacy and cybersecurity.} The controller needs counts and states, not personal identity. Camera processing should occur at the edge and export anonymous aggregates. Cloud access should follow least privilege, encryption, retention limits, audit logging and separation between analytics and signal-control credentials. A dashboard must not be able to issue an unvalidated direct green command.
+
+\textbf{Model and simulation risk.} Synthetic demand, simplified pedestrian generation, ideal detector coverage and uncertain driver behaviour limit external validity. Simulation benefits must not be presented as field benefits until calibrated against turning counts, saturation flow, bus arrivals, pedestrian counts, train timetables and observed queues. Changes should be introduced through hardware-in-the-loop, shadow mode, supervised off-peak trials and rollback criteria.
+
+\section{Evaluation Plan}\label{sec:evaluation}
+
+A stronger next experiment should use at least 10 random seeds and three demand levels (off-peak, typical peak and incident/oversaturation). Each controller should receive identical routes per seed. Report mean, confidence interval and distribution for waiting, queue, travel time, throughput, stops, emissions, pedestrian delay, bus delay, spillback duration and approach-level fairness. Ablation tests should remove one feature at a time: fairness, bus gate, railway pre-clearance and short-zone control. This will show whether an improvement comes from fuzzy prioritisation or from the deterministic safety layer.
+
+Field calibration requires 15-min turning counts by vehicle class, stop-line discharge headways, queue-length video samples, pedestrian requests, bus AVL, and train arrival/closure duration. Thresholds should then be tuned using a constrained objective such as
+\begin{equation}
+J=w_1\bar{d}+w_2q_{95}+w_3s+w_4d_{bus}+w_5d_{ped},
+\end{equation}
+subject to zero railway conflicts, valid transition timing, a maximum approach wait, and storage constraints. The experiment should also compare actuated control and a well-optimised fixed plan; an intentionally weak baseline would overstate the value of fuzzy logic.
+
+\section{Recommendations and Conclusion}\label{sec:conclusion}
+
+This project now tells an end-to-end story. Phase 1 observes, stores, cleans, predicts and explains traffic through AWS-oriented analytics and a dashboard. Phase 2 converts local conditions into explainable signal priorities and tests them in a railway-constrained SUMO network. The final fuzzy controller improved network-level waiting, queue pressure, congestion and completion relative to the identical fixed-time scenario. More importantly, it exposed practical control requirements that a dashboard-only proposal could not: minimum service, maximum green, transition clearance, bus-priority gating, early train hold, downstream pre-clearance and short-road entry control.
+
+The recommended architecture is therefore hybrid. Keep the safety-critical fuzzy and transition loop at the edge; use AWS for historical storage, model training, audit and monitoring; and retain a certified fixed-time fallback. Do not build the rejected orange connector in the simulated proposal simply to increase apparent capacity, because it feeds a storage-constrained rail area. Before deployment, recalibrate the two high-delay approaches, add explicit pedestrian phase timing, test many seeds and demand levels, and validate with field counts.
+
+The expected benefits are understandable decisions, lower average delay and queue pressure, better service continuity for side roads, conditional bus and pedestrian support, and proactive railway coordination. The expected limitation is equally clear: fuzzy logic redistributes scarce green time; it cannot by itself overcome insufficient road storage, unsafe geometry, or demand beyond physical capacity.
+
+\backmatter
+
+\bmhead{Acknowledgements}
+The author thanks Dr. Branesh Madhavan Pillai for guidance in AT87.9003 : Selected Topic: AI for Smart City.
+
+\section*{Declarations}
+\textbf{Funding:} No external funding was received.\newline
+\textbf{Competing interests:} The author declares no competing interests.\newline
+\textbf{Data and code availability:} Source code, SUMO configuration, curated comparison tables and report figures are contained in the accompanying project repository. Third-party traffic services and software remain subject to their respective terms.\newline
+\textbf{Author contribution:} Waranon Neamtuptim designed the case study, implemented the pipeline and controller, conducted the experiments, analysed results and prepared the report.
+
+\begin{appendices}
+\section{Reproducibility and evidence map}\label{app:repro}
+
+The principal evidence is mapped below. The same files are referenced by the report-ready copies under \texttt{reports/tables} and \texttt{reports/figures}.
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true]
+src/decision/fuzzy_signal_controller.py
+src/simulation/run_asok_makkasan_fuzzy_control.py
+src/simulation/asok_makkasan_config.py
+src/simulation/asok_makkasan_metrics.py
+data/curated/asok_makkasan_signal_control_overall.csv
+reports/figures/sumo_final/
+\end{lstlisting}
+
+For a GUI demonstration from the repository root in PowerShell, run:
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize,breaklines=true]
+$env:SUMO_GUI="1"
+$env:SUMO_DELAY_MS="100"
+python -m src.simulation.run_asok_makkasan_fuzzy_control
+\end{lstlisting}
+The same seed and controller are used in GUI and command-line modes; GUI display only slows wall-clock animation. Screenshots should capture stable moments around 500, 760, 824 and 900 simulation seconds.
+
+\section{Implementation interpretation notes}\label{app:notes}
+
+Code comments intentionally follow important statements because the assignment requires explanation after code. The comments describe purpose rather than translating Python syntax. In the report, ``fuzzy'' refers to two related but distinct components: Phase 1 fuzzy risk supports operator recommendations, while Phase 2 fuzzy signal priority controls simulated movement selection. The hard railway override and signal transition manager are deterministic safeguards around the fuzzy recommendation.
+\end{appendices}
+
+\bibliography{references}
+
+\end{document}

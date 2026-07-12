@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+    <!-- Upper one-way carriageway: three lanes before the railway and four lanes after the railway. -->
+    <edge id="west_upper_in" from="west_upper_outer" to="west_upper_tls" numLanes="3" speed="11.11" priority="8" spreadType="center" name="Upper 3-lane approach"/>
+    <edge id="upper_west_to_rail" from="west_upper_tls" to="rail_upper_crossing" numLanes="3" speed="8.33" priority="8" spreadType="center" name="Upper road before railway"/>
+    <edge id="upper_rail_to_east" from="rail_upper_crossing" to="east_upper_tls" numLanes="4" speed="8.33" priority="8" spreadType="center" name="Upper road after railway"/>
+    <edge id="east_upper_out" from="east_upper_tls" to="east_upper_outer" numLanes="4" speed="11.11" priority="8" spreadType="center" name="Upper 4-lane departure"/>
+
+    <!-- Lower one-way carriageway: four lanes before the railway and five lanes toward the west. -->
+    <edge id="east_lower_in" from="east_lower_outer" to="east_lower_tls" numLanes="4" speed="11.11" priority="8" spreadType="center" name="Lower 4-lane approach"/>
+    <edge id="lower_east_to_rail" from="east_lower_tls" to="rail_lower_crossing" numLanes="4" speed="8.33" priority="8" spreadType="center" name="Lower road before railway"/>
+    <edge id="lower_rail_to_west_tls" from="rail_lower_crossing" to="west_lower_tls" numLanes="5" speed="8.33" priority="8" spreadType="center" name="Lower road after railway"/>
+    <edge id="west_lower_out_near" from="west_lower_tls" to="west_lower_slip_merge" numLanes="5" speed="11.11" priority="8" spreadType="center" name="Lower westbound road before slip merge"/>
+    <edge id="west_lower_out_far" from="west_lower_slip_merge" to="west_lower_outer" numLanes="5" speed="11.11" priority="8" spreadType="center" name="Lower 5-lane departure after slip merge"/>
+
+    <!-- Lower-left vertical approach: four lanes feed the signal and the one-lane curved bypass. -->
+    <edge id="west_vertical_south_approach" from="west_vertical_south_outer" to="west_vertical_slip_diverge" numLanes="4" speed="11.11" priority="6" spreadType="center" name="Four-lane vertical approach"/>
+    <edge id="west_vertical_south_to_tls" from="west_vertical_slip_diverge" to="west_lower_tls" numLanes="4" speed="10.00" priority="6" spreadType="center" name="Four-lane approach after slip diverge"/>
+
+    <!-- Pink-box north-west road: two-way operation with one lane in each direction. -->
+    <edge id="west_vertical_north_in" from="west_vertical_north_outer" to="west_upper_tls" numLanes="1" speed="9.72" priority="6" spreadType="right" name="North-west inbound lane"/>
+    <edge id="west_vertical_north_out" from="west_upper_tls" to="west_vertical_north_outer" numLanes="1" speed="9.72" priority="6" spreadType="right" name="North-west outbound lane"/>
+
+    <!--
+        Curved one-way slip lane. Only intermediate shape points are supplied because SUMO
+        automatically connects the shape to the from/to nodes; omitting duplicate endpoints
+        removes the former junction-shape distance warning.
+    -->
+    <edge id="left_turn_slip_to_west" from="west_vertical_slip_diverge" to="west_lower_slip_merge" numLanes="1" speed="8.33" priority="7" spreadType="center" shape="-34,-65 -44,-53 -59,-41 -76,-30 -94,-22 -106,-17" name="One-way left-turn slip lane"/>
+
+    <!-- Pink-box east roads: each outer leg is a normal two-lane road with one lane per direction. -->
+    <edge id="east_vertical_north_in" from="east_vertical_north_outer" to="east_upper_tls" numLanes="1" speed="9.72" priority="6" spreadType="right" name="North-east inbound lane"/>
+    <edge id="east_vertical_north_out" from="east_upper_tls" to="east_vertical_north_outer" numLanes="1" speed="9.72" priority="6" spreadType="right" name="North-east outbound lane"/>
+    <edge id="east_vertical_south_in" from="east_vertical_south_outer" to="east_lower_tls" numLanes="1" speed="9.72" priority="6" spreadType="right" name="South-east inbound lane"/>
+    <edge id="east_vertical_south_out" from="east_lower_tls" to="east_vertical_south_outer" numLanes="1" speed="9.72" priority="6" spreadType="right" name="South-east outbound lane"/>
+
+    <!-- Bidirectional railway represented by two overlapping one-lane rail directions. -->
+    <edge id="rail_north_to_upper" from="rail_north_outer" to="rail_upper_crossing" numLanes="1" speed="13.89" priority="20" allow="rail" spreadType="center" name="Rail southbound north section"/>
+    <edge id="rail_upper_to_lower" from="rail_upper_crossing" to="rail_lower_crossing" numLanes="1" speed="11.11" priority="20" allow="rail" spreadType="center" name="Rail southbound rail-close central crossing"/>
+    <edge id="rail_lower_to_south" from="rail_lower_crossing" to="rail_south_outer" numLanes="1" speed="13.89" priority="20" allow="rail" spreadType="center" name="Rail southbound south section"/>
+
+    <edge id="rail_south_to_lower" from="rail_south_outer" to="rail_lower_crossing" numLanes="1" speed="13.89" priority="20" allow="rail" spreadType="center" name="Rail northbound south section"/>
+    <edge id="rail_lower_to_upper" from="rail_lower_crossing" to="rail_upper_crossing" numLanes="1" speed="11.11" priority="20" allow="rail" spreadType="center" name="Rail northbound rail-close central crossing"/>
+    <edge id="rail_upper_to_north" from="rail_upper_crossing" to="rail_north_outer" numLanes="1" speed="13.89" priority="20" allow="rail" spreadType="center" name="Rail northbound north section"/>
+</edges>

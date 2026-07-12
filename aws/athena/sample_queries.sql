@@ -6,6 +6,12 @@
 -- ============================================================
 
 
+-- Pipeline connection: curated CSV files are uploaded to S3, registered through AWS Glue,
+-- and queried here as cloud evidence for dashboard and report validation.
+-- SUMO result CSV files are local outputs in the current extension and require separate S3/Glue
+-- table registration before Athena queries can reference them.
+-- Comment syntax uses double hyphens because SQL does not use Python-style hash comments.
+
 -- ============================================================
 -- 01 Validation & Table Health
 -- ============================================================

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additional>
+    <!--
+        Detector design for the rail-close geometry.
+
+        Long approaches keep conventional E2 detectors near their stop lines. Railway-adjacent
+        short links use pos/endPos instead of length so SUMO confines each detector to one exact
+        lane and never extends it heuristically onto a predecessor or successor lane. The four
+        rejected orange connecting road is absent from the final network, so it has no detector.
+        Every detector writes to the Windows NUL device because runtime metrics are retrieved live
+        through TraCI; suppressing unused per-detector XML files keeps final runs fast and clean.
+    -->
+
+    <!-- Long upper-west approach detectors: one 150 m E2 detector per incoming lane. -->
+    <laneAreaDetector id="det_west_upper_0" lane="west_upper_in_0" pos="390" length="150" period="1" file="NUL"/>
+    <laneAreaDetector id="det_west_upper_1" lane="west_upper_in_1" pos="390" length="150" period="1" file="NUL"/>
+    <laneAreaDetector id="det_west_upper_2" lane="west_upper_in_2" pos="390" length="150" period="1" file="NUL"/>
+
+    <!-- Long west-side southbound detector; the 0.2 m northbound connector is monitored directly in Python. -->
+    <laneAreaDetector id="det_west_north_southbound" lane="west_vertical_north_in_0" pos="430" length="150" period="1" file="NUL"/>
+
+    <!-- Upper entry short zone: three lanes between the west signal and the upper rail crossing. -->
+    <laneAreaDetector id="zone_upper_entry_0" lane="upper_west_to_rail_0" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+    <laneAreaDetector id="zone_upper_entry_1" lane="upper_west_to_rail_1" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+    <laneAreaDetector id="zone_upper_entry_2" lane="upper_west_to_rail_2" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+
+    <!-- Upper exit short zone: four lanes between the upper rail crossing and the east signal. -->
+    <laneAreaDetector id="det_upper_rail_east_0" lane="upper_rail_to_east_0" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+    <laneAreaDetector id="det_upper_rail_east_1" lane="upper_rail_to_east_1" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+    <laneAreaDetector id="det_upper_rail_east_2" lane="upper_rail_to_east_2" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+    <laneAreaDetector id="det_upper_rail_east_3" lane="upper_rail_to_east_3" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+
+    <!-- Lower entry short zone: four lanes between the east signal and the lower rail crossing. -->
+    <laneAreaDetector id="zone_lower_entry_0" lane="lower_east_to_rail_0" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+    <laneAreaDetector id="zone_lower_entry_1" lane="lower_east_to_rail_1" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+    <laneAreaDetector id="zone_lower_entry_2" lane="lower_east_to_rail_2" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+    <laneAreaDetector id="zone_lower_entry_3" lane="lower_east_to_rail_3" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+
+    <!-- Lower exit short zone: five lanes between the lower rail crossing and the west signal. -->
+    <laneAreaDetector id="det_lower_rail_west_0" lane="lower_rail_to_west_tls_0" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+    <laneAreaDetector id="det_lower_rail_west_1" lane="lower_rail_to_west_tls_1" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+    <laneAreaDetector id="det_lower_rail_west_2" lane="lower_rail_to_west_tls_2" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+    <laneAreaDetector id="det_lower_rail_west_3" lane="lower_rail_to_west_tls_3" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+    <laneAreaDetector id="det_lower_rail_west_4" lane="lower_rail_to_west_tls_4" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+
+    <!-- The compact post-diverge approach uses exact lane bounds because netconvert shortens the usable lane near junction shapes. -->
+    <laneAreaDetector id="det_west_vertical_to_tls_0" lane="west_vertical_south_to_tls_0" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+    <laneAreaDetector id="det_west_vertical_to_tls_1" lane="west_vertical_south_to_tls_1" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+    <laneAreaDetector id="det_west_vertical_to_tls_2" lane="west_vertical_south_to_tls_2" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+    <laneAreaDetector id="det_west_vertical_to_tls_3" lane="west_vertical_south_to_tls_3" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+
+    <!-- The curved bypass is monitored over its exact single-lane extent and remains unsignalized. -->
+    <laneAreaDetector id="det_left_turn_slip" lane="left_turn_slip_to_west_0" pos="0.1" endPos="-0.1" friendlyPos="true" period="1" file="NUL"/>
+
+    <!-- Long east-side approach detectors and direct monitoring for the 0.2 m central connectors. -->
+    <laneAreaDetector id="det_east_north_southbound" lane="east_vertical_north_in_0" pos="430" length="150" period="1" file="NUL"/>
+    <laneAreaDetector id="det_east_lower_0" lane="east_lower_in_0" pos="390" length="150" period="1" file="NUL"/>
+    <laneAreaDetector id="det_east_lower_1" lane="east_lower_in_1" pos="390" length="150" period="1" file="NUL"/>
+    <laneAreaDetector id="det_east_lower_2" lane="east_lower_in_2" pos="390" length="150" period="1" file="NUL"/>
+    <laneAreaDetector id="det_east_lower_3" lane="east_lower_in_3" pos="390" length="150" period="1" file="NUL"/>
+    <laneAreaDetector id="det_east_south_northbound" lane="east_vertical_south_in_0" pos="430" length="150" period="1" file="NUL"/>
+
+    <!-- Automatic railway-crossing parameters preserve early warning and protected gate transitions. -->
+    <tlLogic id="rail_upper_crossing" programID="0">
+        <param key="time-gap" value="18.0"/>
+        <param key="min-green-time" value="5.0"/>
+        <param key="opening-delay" value="3.0"/>
+        <param key="opening-time" value="3.0"/>
+        <param key="yellow-time" value="4.0"/>
+    </tlLogic>
+    <tlLogic id="rail_lower_crossing" programID="0">
+        <param key="time-gap" value="18.0"/>
+        <param key="min-green-time" value="5.0"/>
+        <param key="opening-delay" value="3.0"/>
+        <param key="opening-time" value="3.0"/>
+        <param key="yellow-time" value="4.0"/>
+    </tlLogic>
+</additional>

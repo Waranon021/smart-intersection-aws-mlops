@@ -1,3 +1,20 @@
+"""Streamlit dashboard for local analytics, fuzzy risk, machine-learning results, AWS evidence, and report exploration.
+
+Presentation role
+-----------------
+This file is the user-facing visualization layer of the AWS decision-support prototype. It loads
+curated CSV outputs created by processing, feature, fuzzy-risk, model, and recommendation scripts.
+Optional boto3 functions can query Amazon Athena, inspect S3 prefixes, and list AWS Glue tables.
+The SUMO extension produces separate curated comparison files that can later be added as another
+dashboard page without changing the original Longdo analytics evidence.
+
+Code-reading guide
+------------------
+The file is organized into path/constants, data-loading helpers, AWS/Athena helpers, sidebar
+filters, page renderers, and the final page router. Inline comments identify data provenance and
+explain which upstream script creates every important input file.
+"""
+
 from pathlib import Path                                                        # Path helps the dashboard locate project folders no matter where Streamlit is launched from.
 from typing import Dict, Optional                                               # Typing improves readability for query-bank and AWS helper functions.
 import time                                                                     # Time is used to wait between Athena query status checks.

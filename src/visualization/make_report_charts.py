@@ -1,3 +1,13 @@
+"""Batch chart-generation pipeline for the original AWS/Longdo analytical results.
+
+Presentation role
+-----------------
+This file reads fuzzy-risk and related curated tables, prepares chart-ready aggregations, and saves
+high-resolution figures plus supporting CSV tables for the report, README, and presentation.
+Each chart helper documents its source columns and analytical purpose so visual evidence can be
+traced back to the processing and decision layers.
+"""
+
 from pathlib import Path                                                       # Path library for stable project-folder navigation across terminal locations.
 import matplotlib.pyplot as plt                                                # Matplotlib library for generating report-ready charts without external dashboard tools.
 import pandas as pd                                                            # Pandas library for reading curated CSV data and preparing chart-ready tables.

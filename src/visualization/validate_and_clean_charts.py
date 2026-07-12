@@ -1,3 +1,13 @@
+"""Data-quality validation and cleaned-chart pipeline for API speed observations.
+
+Presentation role
+-----------------
+This file flags unusually high urban speed values, preserves raw values, creates capped analysis
+fields, calculates rolling trends, exports outlier evidence, and regenerates charts using explicit
+cleaning assumptions. It prevents a visually convenient chart from silently replacing the raw
+source and supports transparent discussion of API uncertainty in the report.
+"""
+
 from pathlib import Path                                                       # Path library for stable project-folder navigation across terminal locations.
 import matplotlib.pyplot as plt                                                # Matplotlib library for generating validation and cleaned report charts.
 import pandas as pd                                                            # Pandas library for outlier detection, validation tables, and chart-ready aggregation.

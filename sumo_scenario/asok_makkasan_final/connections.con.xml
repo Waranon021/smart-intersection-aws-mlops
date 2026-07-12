@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<connections>
+    <!-- Upper-left blue box: west traffic may continue straight or turn left into the pink two-way road. -->
+    <connection from="west_upper_in" to="upper_west_to_rail" fromLane="0" toLane="0"/>
+    <connection from="west_upper_in" to="upper_west_to_rail" fromLane="1" toLane="1"/>
+    <connection from="west_upper_in" to="upper_west_to_rail" fromLane="2" toLane="2"/>
+    <connection from="west_upper_in" to="west_vertical_north_out" fromLane="0" toLane="0"/>
+    <connection from="west_vertical_north_in" to="upper_west_to_rail" fromLane="0" toLane="0"/>
+
+    <!-- Lower-left blue box: the four-lane southern approach may turn left/west or continue into the reopened orange link. -->
+    <connection from="lower_rail_to_west_tls" to="west_lower_out_near" fromLane="0" toLane="0"/>
+    <connection from="lower_rail_to_west_tls" to="west_lower_out_near" fromLane="1" toLane="1"/>
+    <connection from="lower_rail_to_west_tls" to="west_lower_out_near" fromLane="2" toLane="2"/>
+    <connection from="lower_rail_to_west_tls" to="west_lower_out_near" fromLane="3" toLane="3"/>
+    <connection from="lower_rail_to_west_tls" to="west_lower_out_near" fromLane="4" toLane="4"/>
+    <connection from="west_vertical_south_to_tls" to="west_lower_out_near" fromLane="0" toLane="0"/>
+    <connection from="west_vertical_south_to_tls" to="west_lower_out_near" fromLane="1" toLane="1"/>
+    <connection from="west_vertical_south_to_tls" to="west_lower_out_near" fromLane="2" toLane="2"/>
+    <connection from="west_vertical_south_to_tls" to="west_lower_out_near" fromLane="3" toLane="3"/>
+
+    <!-- Slip-lane diverge: lane 0 can use the left-turn slip road; all four lanes may continue toward the signal. -->
+    <connection from="west_vertical_south_approach" to="left_turn_slip_to_west" fromLane="0" toLane="0"/>
+    <connection from="west_vertical_south_approach" to="west_vertical_south_to_tls" fromLane="0" toLane="0"/>
+    <connection from="west_vertical_south_approach" to="west_vertical_south_to_tls" fromLane="1" toLane="1"/>
+    <connection from="west_vertical_south_approach" to="west_vertical_south_to_tls" fromLane="2" toLane="2"/>
+    <connection from="west_vertical_south_approach" to="west_vertical_south_to_tls" fromLane="3" toLane="3"/>
+
+    <!-- Slip-lane merge: five main-road lanes continue and the slip lane merges into lane 0. -->
+    <connection from="west_lower_out_near" to="west_lower_out_far" fromLane="0" toLane="0"/>
+    <connection from="west_lower_out_near" to="west_lower_out_far" fromLane="1" toLane="1"/>
+    <connection from="west_lower_out_near" to="west_lower_out_far" fromLane="2" toLane="2"/>
+    <connection from="west_lower_out_near" to="west_lower_out_far" fromLane="3" toLane="3"/>
+    <connection from="west_lower_out_near" to="west_lower_out_far" fromLane="4" toLane="4"/>
+    <connection from="left_turn_slip_to_west" to="west_lower_out_far" fromLane="0" toLane="0"/>
+
+    <!-- Upper-right blue box: railway traffic may continue straight or turn left into the pink two-way road. -->
+    <connection from="upper_rail_to_east" to="east_upper_out" fromLane="0" toLane="0"/>
+    <connection from="upper_rail_to_east" to="east_upper_out" fromLane="1" toLane="1"/>
+    <connection from="upper_rail_to_east" to="east_upper_out" fromLane="2" toLane="2"/>
+    <connection from="upper_rail_to_east" to="east_upper_out" fromLane="3" toLane="3"/>
+    <connection from="upper_rail_to_east" to="east_vertical_north_out" fromLane="0" toLane="0"/>
+    <connection from="east_vertical_north_in" to="east_upper_out" fromLane="0" toLane="0"/>
+
+    <!-- Lower-right blue box: east traffic may continue straight or turn left into the pink two-way road. -->
+    <connection from="east_lower_in" to="lower_east_to_rail" fromLane="0" toLane="0"/>
+    <connection from="east_lower_in" to="lower_east_to_rail" fromLane="1" toLane="1"/>
+    <connection from="east_lower_in" to="lower_east_to_rail" fromLane="2" toLane="2"/>
+    <connection from="east_lower_in" to="lower_east_to_rail" fromLane="3" toLane="3"/>
+    <connection from="east_lower_in" to="east_vertical_south_out" fromLane="0" toLane="0"/>
+    <connection from="east_vertical_south_in" to="lower_east_to_rail" fromLane="0" toLane="0"/>
+
+    <!-- Upper railway crossing: road and railway movements remain straight through the automatic crossing node. -->
+    <connection from="upper_west_to_rail" to="upper_rail_to_east" fromLane="0" toLane="0"/>
+    <connection from="upper_west_to_rail" to="upper_rail_to_east" fromLane="1" toLane="1"/>
+    <connection from="upper_west_to_rail" to="upper_rail_to_east" fromLane="2" toLane="2"/>
+    <connection from="upper_west_to_rail" to="upper_rail_to_east" fromLane="2" toLane="3"/>
+    <connection from="rail_north_to_upper" to="rail_upper_to_lower" fromLane="0" toLane="0"/>
+    <connection from="rail_lower_to_upper" to="rail_upper_to_north" fromLane="0" toLane="0"/>
+
+    <!-- Lower railway crossing: road and railway movements remain straight through the automatic crossing node. -->
+    <connection from="lower_east_to_rail" to="lower_rail_to_west_tls" fromLane="0" toLane="0"/>
+    <connection from="lower_east_to_rail" to="lower_rail_to_west_tls" fromLane="1" toLane="1"/>
+    <connection from="lower_east_to_rail" to="lower_rail_to_west_tls" fromLane="2" toLane="2"/>
+    <connection from="lower_east_to_rail" to="lower_rail_to_west_tls" fromLane="3" toLane="3"/>
+    <connection from="lower_east_to_rail" to="lower_rail_to_west_tls" fromLane="3" toLane="4"/>
+    <connection from="rail_upper_to_lower" to="rail_lower_to_south" fromLane="0" toLane="0"/>
+    <connection from="rail_south_to_lower" to="rail_lower_to_upper" fromLane="0" toLane="0"/>
+</connections>

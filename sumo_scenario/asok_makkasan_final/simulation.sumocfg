@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- Generated network, chronological mixed-traffic demand, compact detectors, and rail-crossing parameters. -->
+    <input>
+        <net-file value="asok_makkasan_final.net.xml"/>
+        <route-files value="routes.rou.xml"/>
+        <additional-files value="detectors.add.xml"/>
+    </input>
+
+    <!-- One-second steps over one simulated hour match SIMULATION_MAX_STEPS in asok_makkasan_config.py. -->
+    <time>
+        <begin value="0"/>
+        <end value="3600"/>
+        <step-length value="1"/>
+    </time>
+
+    <!-- Teleporting is disabled so severe queues remain visible rather than disappearing from evaluation. -->
+    <processing>
+        <time-to-teleport value="-1"/>
+        <ignore-route-errors value="false"/>
+    </processing>
+
+    <!-- Per-step terminal logging is disabled because the Python runners already print output paths and final status. -->
+    <report>
+        <verbose value="false"/>
+        <no-step-log value="true"/>
+    </report>
+</configuration>

@@ -1,3 +1,20 @@
+"""AWS Lambda ingestion function for collecting Longdo traffic-speed observations.
+
+Presentation role
+-----------------
+This file represents the cloud data-ingestion entry point. EventBridge invokes the Lambda
+function on a schedule, the function calls the Longdo Traffic API for three case-study points,
+and each response is stored as partitioned raw JSON in Amazon S3. The output becomes the input
+for src/processing/process_longdo_raw_to_csv.py after the S3 data is downloaded locally.
+
+Important boundaries
+--------------------
+The function collects road-speed observations and source metadata; it does not control SUMO or
+real traffic signals. API keys and bucket names are read from Lambda environment variables so
+credentials remain outside source code. Inline comments beside constants and processing steps are
+written as presentation notes explaining why each field exists and how it connects to the pipeline.
+"""
+
 import json                                                                 # JSON library for converting Python dictionaries into JSON text and parsing Longdo API responses.
 import os                                                                   # OS library for reading AWS Lambda environment variables such as API key and S3 bucket name.
 import urllib.parse                                                         # URL parsing library for safely converting API parameters into query-string format.

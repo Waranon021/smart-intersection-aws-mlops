@@ -1,0 +1,112 @@
+FINAL RAIL-CLOSE SHORT-ROAD SUMO FILE MANIFEST
+================================================
+
+Release identity
+----------------
+Coordinate reference: 13°45'01.1"N, 100°33'49.6"E
+Modeled upper/lower road centerline spacing: 32 m
+Modeled west/east signal-column spacing: 60 m
+Railway status: retained as a real bidirectional rail corridor
+Road/rail intersections: two SUMO rail_crossing junctions
+Short railway-adjacent generated lane lengths: approximately 6.0-9.2 m
+Control status: railway override + downstream pre-clearance + spillback entry hold
+Road demand: heavy but operational, with a 1.75 period multiplier on 14 non-bus road flows
+Detector XML output: discarded to the Windows NUL device; live metrics are read through TraCI
+
+Scenario source files
+---------------------
+sumo_scenario/asok_makkasan_final/nodes.nod.xml
+sumo_scenario/asok_makkasan_final/edges.edg.xml
+sumo_scenario/asok_makkasan_final/connections.con.xml
+sumo_scenario/asok_makkasan_final/routes.rou.xml
+sumo_scenario/asok_makkasan_final/detectors.add.xml
+sumo_scenario/asok_makkasan_final/simulation.sumocfg
+sumo_scenario/asok_makkasan_final/SCENARIO_GEOMETRY.md
+
+Generated network included
+--------------------------
+sumo_scenario/asok_makkasan_final/asok_makkasan_final.net.xml
+
+Final short-road corrections
+----------------------------
+- real rail-close geometry retained rather than stretched
+- two real rail_crossing nodes retained
+- bidirectional train routes retained
+- central nodes explicitly use keepClear=true
+- short railway-zone E2 detectors use exact pos/endPos bounds
+- pink-box roads use one lane per direction for normal two-way operation
+- blue-box approaches have explicit straight and left-turn connections
+- the rejected orange connecting road is absent from the final network
+- post-netconvert validator checks actual generated lane lengths and detector bounds
+- exit traffic light receives downstream clearance before entry release
+- downstream spillback removes unsafe railway-entry movements from fuzzy selection
+- compatible side-road demand is served while a railway-entry movement is held
+- railway override remains higher priority than all road-control rules
+- every incompatible signal change uses yellow and all-red clearance
+- minimum green, maximum green, hysteresis, fairness, bus priority, and fuzzy rules remain active
+- runtime validator checks signal safety and upper/lower corridor coordination
+- 14 non-bus road flows use the documented 1.75 rail-close period multiplier
+- unused per-detector XML output is sent to NUL; TraCI measurements remain available
+
+Controller and simulation modules
+---------------------------------
+src/decision/fuzzy_signal_controller.py
+src/simulation/__init__.py
+src/simulation/sumo_imports.py
+src/simulation/asok_makkasan_config.py
+src/simulation/asok_makkasan_metrics.py
+src/simulation/validate_asok_makkasan_sources.py
+src/simulation/validate_asok_makkasan_generated_network.py
+src/simulation/build_asok_makkasan_network.py
+src/simulation/run_asok_makkasan_baseline.py
+src/simulation/run_asok_makkasan_fuzzy_control.py
+src/simulation/validate_asok_makkasan_runtime_results.py
+src/simulation/prepare_asok_makkasan_curated_output_no_pandas.py
+src/simulation/run_asok_makkasan_full_pipeline.py
+
+Guides and launch helpers
+-------------------------
+README.md
+SHORT_ROAD_RAILWAY_PROTECTION_FINAL.md
+RUN_RAIL_CLOSE_LAYOUT_FINAL.md
+RUN_ASOK_MAKKASAN_SUMO.md
+CODE_DOCUMENTATION_AUDIT.md
+CODE_PRESENTATION_GUIDE.md
+VALIDATION_LOG_SHORT_ROAD_RAILWAY_FINAL.txt
+OPEN_SUMO_GUI.bat
+RUN_SUMO_FULL_PIPELINE.bat
+
+Validation sequence
+-------------------
+1. python -m src.simulation.validate_asok_makkasan_sources
+2. python -m src.simulation.build_asok_makkasan_network
+3. generated-network detector-bound validation
+4. fixed-time baseline simulation
+5. fuzzy short-road/railway-control simulation
+6. runtime transition, max-green, railway, and spillback validation
+7. curated and report-table generation
+
+Required final messages
+-----------------------
+Generated-network validation passed.
+Runtime result validation passed.
+Asok-Makkasan full SUMO pipeline completed successfully.
+
+Generated after the user runs the final pipeline
+------------------------------------------------
+data/sumo_outputs/asok_makkasan_baseline_results.csv
+data/sumo_outputs/asok_makkasan_fuzzy_control_results.csv
+data/curated/asok_makkasan_signal_control_results.csv
+data/curated/asok_makkasan_signal_control_summary.csv
+data/curated/asok_makkasan_signal_control_comparison.csv
+data/curated/asok_makkasan_signal_control_overall.csv
+reports/tables/asok_makkasan_signal_control_summary.csv
+reports/tables/asok_makkasan_signal_control_comparison.csv
+reports/tables/asok_makkasan_signal_control_overall.csv
+
+Intentionally excluded from the release ZIP
+-------------------------------------------
+- old CSV results from earlier geometry/controller versions
+- temporary detector XML output logs
+- .git and virtual environments
+- __pycache__ and compiled Python files

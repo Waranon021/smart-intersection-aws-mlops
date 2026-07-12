@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes>
+    <!--
+        Rail-close central geometry based on the user-supplied satellite reference near
+        13°45'01.1"N, 100°33'49.6"E. The topology remains intentionally simplified.
+        The two modeled road centerlines are now 32 m apart, and the left/right signalized
+        junctions are only 60 m apart, so the GUI represents the tightly grouped real area.
+    -->
+
+    <!-- Upper carriageway: three lanes enter from the west and expand to four lanes after the railway. -->
+    <node id="west_upper_outer" x="-650" y="16" type="priority"/>
+    <node id="west_upper_tls" x="-30" y="16" type="traffic_light" tlType="static" tlLayout="incoming" radius="10" keepClear="true"/>
+    <node id="rail_upper_crossing" x="0" y="16" type="rail_crossing" radius="6" keepClear="true"/>
+    <node id="east_upper_tls" x="30" y="16" type="traffic_light" tlType="static" tlLayout="incoming" radius="10" keepClear="true"/>
+    <node id="east_upper_outer" x="650" y="16" type="priority"/>
+
+    <!-- Lower carriageway: four lanes enter from the east and expand to five lanes toward the west. -->
+    <node id="east_lower_outer" x="650" y="-16" type="priority"/>
+    <node id="east_lower_tls" x="30" y="-16" type="traffic_light" tlType="static" tlLayout="incoming" radius="10" keepClear="true"/>
+    <node id="rail_lower_crossing" x="0" y="-16" type="rail_crossing" radius="6" keepClear="true"/>
+    <node id="west_lower_tls" x="-30" y="-16" type="traffic_light" tlType="static" tlLayout="incoming" radius="10" keepClear="true"/>
+    <node id="west_lower_slip_merge" x="-110" y="-16" type="priority" radius="7" keepClear="true"/>
+    <node id="west_lower_outer" x="-650" y="-16" type="priority"/>
+
+    <!-- Left-side road: the lower four-lane approach feeds the lower signal and the curved slip-lane diverge. -->
+    <node id="west_vertical_south_outer" x="-30" y="-650" type="priority"/>
+    <node id="west_vertical_slip_diverge" x="-30" y="-82" type="priority" radius="7" keepClear="true"/>
+    <node id="west_vertical_north_outer" x="-30" y="650" type="priority"/>
+
+    <!-- Right-side road: one northbound lane and one southbound lane form a two-lane bidirectional corridor. -->
+    <node id="east_vertical_north_outer" x="30" y="650" type="priority"/>
+    <node id="east_vertical_south_outer" x="30" y="-650" type="priority"/>
+
+    <!-- Railway: one physical corridor is represented by opposite rail directions through both close crossings. -->
+    <node id="rail_north_outer" x="0" y="650" type="rail_signal"/>
+    <node id="rail_south_outer" x="0" y="-650" type="rail_signal"/>
+</nodes>

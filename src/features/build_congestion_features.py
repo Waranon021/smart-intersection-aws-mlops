@@ -1,3 +1,14 @@
+"""Feature-engineering pipeline for flattened Longdo traffic-speed observations.
+
+Presentation role
+-----------------
+This file reads the processed row-level CSV and derives analysis-safe speed, congestion index,
+time features, rush-hour indicators, point context, sequential changes, and queue-spillback proxy
+features. The curated congestion_features.csv becomes the direct input to fuzzy_risk_logic.py and
+train_model_comparison.py. Inline comments document each engineered feature and clarify which
+values are observed, capped, or proxy-based.
+"""
+
 from pathlib import Path                                                       # Path library for stable project-folder navigation across different terminal locations.
 import pandas as pd                                                            # Pandas library for tabular feature engineering and CSV export.
 

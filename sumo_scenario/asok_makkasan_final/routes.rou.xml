@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <!--
+    Mixed road-user types represent the traffic classes required by the assignment.
+    Passenger cars, motorcycles, buses, and railway vehicles use separate SUMO vehicle classes
+    so that detector readings, bus-priority checks, and railway-crossing behavior remain explicit.
+    -->
+    <vType id="car" vClass="passenger" accel="2.4" decel="4.5" sigma="0.5" length="5" minGap="2.5" maxSpeed="13.89"/>
+    <vType id="motorcycle" vClass="motorcycle" accel="3.2" decel="4.8" sigma="0.7" length="2.2" minGap="1.0" maxSpeed="16.67"/>
+    <vType id="bus" vClass="bus" accel="1.2" decel="4.0" sigma="0.4" length="12" minGap="3.0" maxSpeed="11.11"/>
+    <vType id="train" vClass="rail" carFollowModel="Rail" trainType="RB628" length="120" maxSpeed="13.89"/>
+
+    <!--
+    Route definitions describe valid paths through the final network.
+    Definitions stay above all demand elements because SUMO must know each route before a flow or
+    vehicle references it. The order of route definitions does not control departure time.
+    -->
+    <route id="route_upper_west_east" edges="west_upper_in upper_west_to_rail upper_rail_to_east east_upper_out"/>
+    <route id="route_upper_left_to_west_pink" edges="west_upper_in west_vertical_north_out"/>
+    <route id="route_upper_left_to_east_pink" edges="west_upper_in upper_west_to_rail upper_rail_to_east east_vertical_north_out"/>
+    <route id="route_lower_east_west" edges="east_lower_in lower_east_to_rail lower_rail_to_west_tls west_lower_out_near west_lower_out_far"/>
+    <route id="route_lower_left_to_east_pink" edges="east_lower_in east_vertical_south_out"/>
+
+    <!-- Pink roads operate normally in both directions; inbound traffic joins the one-way arterial. -->
+    <route id="route_west_south_to_lower_west" edges="west_vertical_south_approach west_vertical_south_to_tls west_lower_out_near west_lower_out_far"/>
+    <route id="route_west_north_to_upper_east" edges="west_vertical_north_in upper_west_to_rail upper_rail_to_east east_upper_out"/>
+    <route id="route_east_north_to_upper_east" edges="east_vertical_north_in east_upper_out"/>
+    <route id="route_east_south_to_lower_west" edges="east_vertical_south_in lower_east_to_rail lower_rail_to_west_tls west_lower_out_near west_lower_out_far"/>
+
+    <route id="route_left_turn_slip_to_west" edges="west_vertical_south_approach left_turn_slip_to_west west_lower_out_far"/>
+
+    <route id="route_train_southbound" edges="rail_north_to_upper rail_upper_to_lower rail_lower_to_south"/>
+    <route id="route_train_northbound" edges="rail_south_to_lower rail_lower_to_upper rail_upper_to_north"/>
+
+    <!--
+    IMPORTANT SORTING RULE
+    ======================
+    SUMO reads route demand incrementally. Every <flow> and <vehicle> below is therefore ordered by
+    its first possible departure time: flow begin="..." or vehicle depart="...". Keeping the order
+    nondecreasing prevents the warning "Route file should be sorted by departure time" and ensures
+    that no traffic stream is ignored during baseline or fuzzy-control experiments.
+    -->
+
+    <!--
+    RAIL-CLOSE HEAVY-DEMAND CALIBRATION
+    ====================================
+    The former wide-layout stress-test flows were reduced to approximately 57% of their original
+    arrival rate by multiplying road-vehicle periods by 1.75. The short real-world geometry has
+    only 6.0-9.2 m of track-adjacent storage, so reusing the former demand created artificial total
+    saturation that masked controller behavior. The calibrated scenario remains congested, retains
+    every vehicle class and route, and preserves identical demand for baseline and fuzzy runs.
+    Bus periods and deterministic train schedules remain unchanged.
+    -->
+
+    <!-- begin = 0 seconds: all demand streams that start immediately. -->
+    <flow id="cars_upper" type="car" route="route_upper_west_east" begin="0" end="3600" period="5.6" departLane="best" departSpeed="max"/>
+    <flow id="motos_upper" type="motorcycle" route="route_upper_left_to_west_pink" begin="0" end="3600" period="14" departLane="0" departSpeed="max"/>
+
+    <flow id="cars_lower" type="car" route="route_lower_east_west" begin="0" end="3600" period="4.9" departLane="best" departSpeed="max"/>
+    <flow id="motos_lower" type="motorcycle" route="route_lower_left_to_east_pink" begin="0" end="3600" period="12.25" departLane="0" departSpeed="max"/>
+
+    <flow id="cars_west_northbound" type="car" route="route_west_south_to_lower_west" begin="0" end="3600" period="7.7" departLane="best" departSpeed="max"/>
+    <flow id="motos_west_northbound" type="motorcycle" route="route_west_south_to_lower_west" begin="0" end="3600" period="19.25" departLane="random" departSpeed="max"/>
+
+    <flow id="cars_east_southbound" type="car" route="route_east_north_to_upper_east" begin="0" end="3600" period="10.5" departLane="best" departSpeed="max"/>
+    <flow id="motos_east_southbound" type="motorcycle" route="route_east_north_to_upper_east" begin="0" end="3600" period="26.25" departLane="best" departSpeed="max"/>
+
+    <!-- begin = 15 seconds: east-side northbound passenger cars. -->
+    <flow id="cars_east_northbound" type="car" route="route_east_south_to_lower_west" begin="15" end="3600" period="12.25" departLane="best" departSpeed="max"/>
+
+    <!-- begin = 20 seconds: west-side southbound return passenger cars. -->
+    <flow id="cars_west_southbound" type="car" route="route_west_north_to_upper_east" begin="20" end="3600" period="14.875" departLane="best" departSpeed="max"/>
+
+    <!-- begin = 30 seconds: east-side northbound motorcycles and slip-lane cars. -->
+    <flow id="motos_east_northbound" type="motorcycle" route="route_east_south_to_lower_west" begin="30" end="3600" period="31.5" departLane="best" departSpeed="max"/>
+    <flow id="cars_left_turn_slip" type="car" route="route_left_turn_slip_to_west" begin="30" end="3600" period="22.75" departLane="0" departSpeed="max"/>
+
+    <!-- begin = 35 seconds: west-side southbound motorcycles. -->
+    <flow id="motos_west_southbound" type="motorcycle" route="route_west_north_to_upper_east" begin="35" end="3600" period="35" departLane="best" departSpeed="max"/>
+
+    <!-- begin = 45 seconds: slip-lane motorcycles. -->
+    <flow id="motos_left_turn_slip" type="motorcycle" route="route_left_turn_slip_to_west" begin="45" end="3600" period="45.5" departLane="0" departSpeed="max"/>
+
+    <!-- Bus streams begin later so that the network first reaches a normal traffic state. -->
+    <flow id="buses_upper" type="bus" route="route_upper_left_to_east_pink" begin="120" end="3600" period="300" departLane="best"/>
+    <flow id="buses_lower" type="bus" route="route_lower_east_west" begin="180" end="3600" period="360" departLane="best"/>
+    <flow id="buses_west_northbound" type="bus" route="route_west_south_to_lower_west" begin="240" end="3600" period="480" departLane="best"/>
+    <flow id="buses_east_southbound" type="bus" route="route_east_north_to_upper_east" begin="300" end="3600" period="600" departLane="best"/>
+    <flow id="buses_west_southbound" type="bus" route="route_west_north_to_upper_east" begin="360" end="3600" period="720" departLane="best"/>
+    <flow id="buses_east_northbound" type="bus" route="route_east_south_to_lower_west" begin="420" end="3600" period="720" departLane="best"/>
+
+    <!--
+    Three deterministic train departures follow the road-flow start times in ascending order.
+    These events create reproducible railway closures for baseline-versus-fuzzy comparison.
+    -->
+    <vehicle id="train_southbound_1" type="train" route="route_train_southbound" depart="780" departSpeed="max"/>
+    <vehicle id="train_northbound_1" type="train" route="route_train_northbound" depart="1860" departSpeed="max"/>
+    <vehicle id="train_southbound_2" type="train" route="route_train_southbound" depart="2940" departSpeed="max"/>
+</routes>

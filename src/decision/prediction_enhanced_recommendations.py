@@ -1,3 +1,20 @@
+"""Prediction-enhanced recommendation pipeline for the original AWS/Longdo prototype.
+
+Presentation role
+-----------------
+This file loads the recommendation dataset and the best next-10-minute speed model, calculates
+short-term predicted conditions, upgrades operational recommendation states when deterioration is
+expected, and exports curated summaries, alert examples, and report charts. The output becomes the
+main dataset read by dashboard/streamlit_app.py.
+
+Pipeline connection
+-------------------
+process_longdo_raw_to_csv.py -> build_congestion_features.py -> fuzzy_risk_logic.py ->
+recommend_intersection_actions.py -> train_model_comparison.py -> this file -> dashboard/report.
+Inline comments explain model fallback behavior, prediction interpretation, and the boundary
+between operator recommendations and direct signal actuation.
+"""
+
 from pathlib import Path                                                       # Path library for stable project-folder navigation across terminal locations.
 
 import joblib                                                                  # Joblib library for loading trained scikit-learn model pipeline.
